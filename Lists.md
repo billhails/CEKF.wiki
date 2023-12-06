@@ -9,7 +9,7 @@ The empty list is written `[]` and pronounced "null".
 
 There are a few list operators, namely:
 
-#### `@` (cons)
+#### `@` (pair)
 Creates a new list by prepending its lhs to its rhs (which must be a list of the same type):
 ```
 12 @ [13, 14];
