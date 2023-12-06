@@ -8,3 +8,21 @@ is `false`. You receive similarly sensible results for `or`, `not` and `xor`, an
 
 Evaluation of boolean operators is short circuited appropriately so `true or something` will not
 evaluate `something`.
+
+## Comparison Operators
+
+The standard comparison operators are available. They require that the types of their arguments agree,
+and all types can be compared (sometimes somewhat arbitrarily, for example `false < true`.) The operators are:
+
+| op   | name                     |
+|------|--------------------------|
+| `==` | equal to                 |
+| `!=` | not equal to             |
+| `<`  | less than                |
+| `>`  | greater than             |
+| `<=` | less than or equal to    |
+| `>=` | greater than or equal to |
+
+When comparing user defined types they sort in the order they are declared in.
+
+> The previous prototype had three-valued logic with a third "unknown" value, I decided that is a bit too awkward for the base language, and anyway given that the booleans are not actually primitives (they are defined in a standard prelude) it shouldn't be too hard to implement a three valued logic in a library later on.
