@@ -14,7 +14,7 @@ fn map {
 ```
 (see [Lists](Lists) for details of `[]` and `@`)
 
-#### Points to Note
+# Points to Note
 * The function is defined with a name, but the alternative arguments and function bodies are in
 separate clauses within the composite function, like a case statement.
 * The alternative arguments must agree in number and type.
@@ -60,7 +60,7 @@ The original functional algorithm for quicksort was pilfered from
 that is written in swift, and it's nice that our implementation is more succinct, readable and importantly
 more generic than that.
 
-## Wildcard
+# Wildcard
 
 Function arguments also admit the "wildcard" symbol `_`. This behaves as a constant which
 will match anything and, because it is a constant it doesn't get bound in the body of the function
@@ -90,7 +90,7 @@ fn foo {
 In the second function clause, `h` and `t` are bound to the head and tail of the list as usual, but
 additionally `x` is bound to the whole argument `h @ t`.
 
-## Pseudo-unification
+# Pseudo-unification
 
 Given the pattern matching done by composite functions, we can get a little extra functionality by allowing
 duplicate variables in the formal arguments. If a duplicate variable is seen, then the value must be the same
@@ -106,7 +106,7 @@ fn member { // is x a member of a list
 In the second clause, if the value being searched for, `x`, matches the value at the head of the list, then
 the result is `true`.
 
-## Case Statements
+# Case Statements
 
 A trivial addition to the language, the construct
 ```
