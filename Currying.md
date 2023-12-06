@@ -4,7 +4,7 @@ fn map(f, l) {
     if (l == []) {
         []
     } else {
-        f(head(l)) @ map(f, tail(l))
+        f(<l) @ map(f, >l)
     }
 }
 
