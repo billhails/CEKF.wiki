@@ -4,7 +4,7 @@ An example may make this clearer (or might not, continuations are notoriously tr
 ```
 fn test(k) { k(3) }
 
-here fn(k) {
+3 + here fn(k) {
     if (test(k)) {
         4
     } else {
@@ -12,7 +12,7 @@ here fn(k) {
     }
 };
 ```
-returns `3`.
+returns `6`.
 
 A continuation is first class like any other function and can be passed to other functions,
 stored in variables, called later etc. Simply put, continuations are first-class return statements.
