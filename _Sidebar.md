@@ -4,3 +4,4 @@
    * [Booleans](Booleans)
    * [Conditionals](Conditionals)
    * [Variables](Variables)
+   * [Lists](Lists)
