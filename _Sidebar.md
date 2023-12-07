@@ -8,3 +8,4 @@
    * [Strings and Chars](Strings-and-Chars)
    * [Functions](Functions)
       * [Closure](Closure)
+      * [Currying](Currying)
