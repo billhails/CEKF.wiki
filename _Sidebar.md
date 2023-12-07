@@ -6,3 +6,4 @@
    * [Variables](Variables)
    * [Lists](Lists)
    * [Strings and Chars](Strings-and-Chars)
+   * [Functions](Functions)
