@@ -1,11 +1,12 @@
 The special construct `here` takes a function of one argument and passes it the current continuation as a function
 so that calling the current continuation is equivalent to returning through `here`.
 An example may make this clearer (or might not, continuations are notoriously tricky to get your head around at first :grin:)
+
 ```
-fn test(k) { k(3) }
+fn funky(k) { k(3) }
 
 3 + here fn(k) {
-    if (test(k)) {
+    if (funky(k)) {
         4
     } else {
         5
