@@ -3,3 +3,4 @@
    * [Arithmetic](Arithmetic)
    * [Booleans](Booleans)
    * [Conditionals](Conditionals)
+   * [Variables](Variables)
