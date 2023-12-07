@@ -10,3 +10,4 @@
       * [Closure](Closure)
       * [Currying](Currying)
       * [Pattern Matching](Pattern-Matching)
+   * [Typedef](Typedef)
