@@ -39,3 +39,5 @@ Returns all but the first element of the list:
 ```
 >[1, 2, 3]; // [2, 3]
 ```
+
+It is a run-time error to take the head or tail of an empty list.
