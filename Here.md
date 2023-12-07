@@ -17,6 +17,6 @@ returns `6`.
 A continuation is first class like any other function and can be passed to other functions,
 stored in variables, called later etc. Simply put, continuations are first-class return statements.
 
-The type of `here` is `((#a -> #b) -> #a) -> #a)`.
+The type of `here` is `((#a -> #b) -> #a) -> #a`.
 
 > `here` is called `call-with-current-continuation`, or `call/cc` in other languages.
