@@ -5,3 +5,4 @@
    * [Conditionals](Conditionals)
    * [Variables](Variables)
    * [Lists](Lists)
+   * [Strings and Chars](Strings-and-Chars)
