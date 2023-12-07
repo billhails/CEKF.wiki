@@ -9,3 +9,4 @@
    * [Functions](Functions)
       * [Closure](Closure)
       * [Currying](Currying)
+      * [Pattern Matching](Pattern-Matching)
