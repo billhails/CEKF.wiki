@@ -39,3 +39,5 @@ if (a < 14) {
 x = if (y > 2) { y } else { z };
 ```
 Note the semicolon is required to terminate expressions.
+
+Next: [Variables](Variables)
