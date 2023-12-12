@@ -41,3 +41,5 @@ Returns all but the first element of the list:
 ```
 
 It is a run-time error to take the head or tail of an empty list.
+
+Next: [Strings and Chars](Strings-and-Chars)
