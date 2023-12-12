@@ -19,3 +19,5 @@ Note that `mul` is defined with two arguments but called with only one, resultin
 an a closure that accepts the second argument and performs the computation.
 
 > There are better ways to write `map`, see later.
+
+Next: [Pattern Matching](Pattern-Matching)
