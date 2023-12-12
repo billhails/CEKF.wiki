@@ -20,4 +20,6 @@ stored in variables, called later etc. Simply put, continuations are first-class
 
 The type of `here` is `((#a -> #b) -> #a) -> #a` (see [Type Notation](Type-Notation) for a discussion of `->`).
 
-> `here` is called `call-with-current-continuation`, or `call/cc` in other languages.
+> `here` is called `call-with-current-continuation`, or [`call/cc`](https://en.wikipedia.org/wiki/Call-with-current-continuation) in other languages.
+
+Next: [Then and Back](Then-and-Back)
