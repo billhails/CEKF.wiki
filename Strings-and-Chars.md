@@ -16,6 +16,8 @@ See [Lists](Lists) for `@@` etc.
 We use the C convention
 of single quotes (`'a'`) to delimit chars and double quotes (`"hello!"`) to delimit strings, so
 ```
+
+Next: [Functions](Functions)
 'H' @ "ello"
 ```
 is how to build strings from chars, and
