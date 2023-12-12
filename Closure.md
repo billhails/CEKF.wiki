@@ -13,3 +13,5 @@ add3(3); // 6
 ```
 The inner anonymous function returned by `adder` captures the argument value of `x` and
 when later invoked adds that to its argument `y`.
+
+Next: [Currying](Currying)
