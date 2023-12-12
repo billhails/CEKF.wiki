@@ -128,3 +128,5 @@ in case statements.
 # implementation
 
 Under the hood the pattern matching is done by converting the matrix of all arguments to a state machine so it is fairly efficient.
+
+Next: [Typedef](Typedef)
