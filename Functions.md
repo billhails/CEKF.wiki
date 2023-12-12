@@ -30,3 +30,4 @@ fn factorial(n) {
 ```
 is completely equivalent.
 
+Next: [Closure](Closure)
