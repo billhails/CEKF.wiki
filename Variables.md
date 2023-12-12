@@ -14,3 +14,4 @@ y; // 12
 
 The language does not permit variable assignment.
 
+Next: [Lists](Lists)
