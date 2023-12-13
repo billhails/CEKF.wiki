@@ -63,5 +63,5 @@ previous point in the process, not just below some stack-based scope. A `back` w
 recently executed `then` anywhere in the code.
 
 > Under the hood this is an implementation of the construct `amb` from the classic
-> [SICP (Ch 4, S 3)](https://mitpress.mit.edu/sites/default/files/sicp/full-text/book/book-Z-H-28.html#%_sec_4.3)
+> [SICP (Ch 4, S 3)](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book-Z-H-28.html#%_sec_4.3)
 
