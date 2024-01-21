@@ -24,6 +24,6 @@ is how to build strings from chars, and
 ```
 ['H', 'i']
 ```
-prints as `"Hi"`. (or will do).
+prints as `"Hi"`.
 
 Next: [Functions](Functions)
