@@ -25,6 +25,12 @@ and all types can be compared (sometimes somewhat arbitrarily, for example `fals
 
 When comparing user defined types they sort in the order they are declared in.
 
+## "Spaceship" Operator
+
+Other than the true boolean comparison operators, there's also a "spaceship" binary comparison operator `<=>` which returns
+one of three values: `lt`, `eq` or `gt`. This is obviously more efficient in certain circumstances, especially when comparing
+deeply nested structures.
+
 > The previous prototype had three-valued logic with a third "unknown" value, I decided that is a bit too awkward for the base language, and anyway given that the booleans are not actually primitives (they are defined in a standard prelude) it shouldn't be too hard to implement a three valued logic in a library later on.
 
 Next: [Conditionals](Conditionals)
