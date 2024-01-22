@@ -11,5 +11,6 @@
    * [Currying](Currying)
    * [Pattern Matching](Pattern-Matching)
 * [Typedef](Typedef)
+* [Print](Print)
 * [Here](Here)
 * [Then and Back](Then-and-Back)
