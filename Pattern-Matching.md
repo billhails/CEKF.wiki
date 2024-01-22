@@ -106,6 +106,23 @@ fn member { // is x a member of a list
 In the second clause, if the value being searched for, `x`, matches the value at the head of the list, then
 the result is `true`.
 
+# Shared Bodies
+
+In some cases different matches may require exactly the same function body. In this circumstance you can
+supply the matches separated by `|` characters and a single function body. Variables mentioned in the body
+must be bound by each of the matches individually. This is implemented purely within the parser, which simply
+duplicates the shared body and attaches it to each of the matches.
+
+Example:
+```
+fn {
+  (0, x) | (1, x) | (2, x) { ... }
+  (_, x)                   { ... }
+}
+```
+
+Note that the overall order of the matches is still important and is preserved.
+
 # Case Statements
 
 A trivial addition to the language, the construct
