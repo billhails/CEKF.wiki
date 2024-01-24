@@ -23,7 +23,11 @@ and all types can be compared (sometimes somewhat arbitrarily, for example `fals
 | `<=` | less than or equal to    |
 | `>=` | greater than or equal to |
 
-When comparing user defined types they sort in the order they are declared in.
+Some effort has been made to allow all data to be sortable:
+
+* When comparing user defined types they sort in the order they are declared in, for example
+  after `typedef color { red | green | blue }`, `red < green` and `green < blue`.
+* Functions sort (provided they have the same type signature) by their bytecode address.
 
 ## "Spaceship" Operator
 
