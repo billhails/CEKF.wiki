@@ -7,28 +7,27 @@ syntactically as a right associative binary operator. It evaluates and returns i
 it evaluates and returns its rhs. The keyword `back` causes immediate backtracking. Here's an example from the
 tests:
 ```
-fn require(condition) {
-    condition or back
-}
+let
+    fn require(condition) {
+        condition or back
+    }
 
-fn one_of {
-    ([]) { back }
-    ( h @ t) { h then one_of(t) }
-}
-                
-{
-    define x = one_of([1, 2, 3, 4, 5]);
+    fn one_of {
+        ([]) { back }
+        ( h @ t) { h then one_of(t) }
+    }
+in            
+    x = one_of([1, 2, 3, 4, 5]);
     require(x == 4);
-    x; // 4
-}
+    print(x); // 4
 ```
 The function
 `one_of` is defined to first return the head of its argument list, then if backtracked to it recurses on
 the tail of the list.
 
-The unnamed body then defines `x` to be `one_of` the numbers 1, 2, 3, 4 or 5, then `require`s that
+The `let` body then defines `x` to be `one_of` the numbers 1, 2, 3, 4 or 5, then `require`s that
 x be 4 (which repeatedly backtracks into `one_of` until `one_of` returns 4) then the `require`
-succeeds and the expression produces `x` which is now 4.
+succeeds and the expression prints `x` which is now 4.
 
 Here's a more involved example, generating pythagorean triples where x squared plus y squared equals z squared.
 
