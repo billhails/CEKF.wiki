@@ -103,7 +103,7 @@ typedef either(#t, #u) { type_a(#t) | type_b(#u) }
 ```
 Allows us to create lists like:
 ```
-define mix = [ type_a(1), type_a(2), type_b("hello"), type_b("goodbye") ];
+mix = [ type_a(1), type_a(2), type_b("hello"), type_b("goodbye") ];
 ```
 After this, the type of `mix` is `list(either(int, string))`. you could for example `map`
 over this list with a function like:
