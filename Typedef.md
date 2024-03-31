@@ -118,7 +118,8 @@ Which is of type `either(int, list(#a)) -> int`.
 
 ## The `maybe` type
 
-Another great example is the `maybe` type
+Another great example is the `maybe` type. This will probably end up in the standard
+prelude but for now you can define it yourself:
 
 ```
 typedef maybe(#t) { nothing | some(#t) }
