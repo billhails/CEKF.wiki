@@ -28,9 +28,7 @@ separate clauses within the composite function, like a case statement.
 This can be very powerful. Here's an implementation of [quicksort](https://en.wikipedia.org/wiki/Quicksort)
 from the tests:
 ```
-{
-    define unsorted = ["hello", "goodbye", "here", "there", "everywhere"];
-
+let
     fn qsort {
         ([]) { [] }
         (pivot @ rest) {
@@ -50,9 +48,9 @@ from the tests:
             }
         }
     }
-    
-    qsort(unsorted); // ["everywhere", "goodbye", "hello", "here", "there"]
-}
+in
+    unsorted = ["hello", "goodbye", "here", "there", "everywhere"];    
+    qsort(unsorted) // ["everywhere", "goodbye", "hello", "here", "there"]
 ```
 
 The original functional algorithm for quicksort was pilfered from
@@ -127,16 +125,16 @@ Note that the overall order of the matches is still important and is preserved.
 
 A trivial addition to the language, the construct
 ```
-switch(x) {
-  (10) { foo() }
-  (11) { bar() }
+switch(x, y) {
+  (10, 11) { foo() }
+  (11, 12) { bar() }
 }
 ```
 is rewritten internally to
 ```
 fn {
-  (10) { foo() }
-  (11) { bar() }
+  (10, 11) { foo() }
+  (11, 12) { bar() }
 }(x);
 ```
 by the parser before evaluation. Note that this allows the full expressiveness of composite functions
