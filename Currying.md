@@ -1,18 +1,19 @@
 Functions can be [curried](https://en.wikipedia.org/wiki/Currying), For example:
 ```
-fn map(f, l) {
-    if (l == []) {
-        []
-    } else {
-        f(<l) @ map(f, >l)
+let
+    fn map(f, l) {
+        if (l == []) {
+            []
+        } else {
+            f(<l) @ map(f, >l)
+        }
     }
-}
 
-fn mul(x, y) {
-    x * y
-}
-
-map(mul(2), [1, 2, 3, 4]); // [2, 4, 6, 8]
+    fn mul(x, y) {
+        x * y
+    }
+in
+    map(mul(2), [1, 2, 3, 4]); // [2, 4, 6, 8]
 ```
 
 Note that `mul` is defined with two arguments but called with only one, resulting
