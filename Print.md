@@ -14,7 +14,7 @@ talk about it a bit here.
 Consider a fairly complex typedef like a tree:
 
 ```
-typedef tree(#k, #v) { leaf | node(tree(#k, #v), #k, #v, tree(#k #v)) }
+typedef tree(#k, #v) { leaf | node(tree(#k, #v), #k, #v, tree(#k, #v)) }
 ```
 
 ### Printer Generation
