@@ -116,6 +116,8 @@ fn len_or_val {
 ```
 Which is of type `either(int, list(#a)) -> int`.
 
+## The `maybe` type
+
 Another great example is the `maybe` type
 
 ```
