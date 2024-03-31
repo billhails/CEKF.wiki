@@ -42,4 +42,8 @@ behaviour, so when printing a tree of strings to lists of `foo` it's just
 ```
 printer = print$tree(print$string, print$list(print$foo))
 ```
+
+And the type checker helpfully does all of this for you at the point of the print call,
+while the types are known.
+
 Next: [Here](Here)
