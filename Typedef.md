@@ -39,25 +39,26 @@ the given type (`colours` in this case.)
 
 Here's yet another example, creating a binary tree with an insert function
 ```
-typedef tree(#t) { branch(tree(#t), #t, tree(#t)) | leaf }
+let
+    typedef tree(#t) { branch(tree(#t), #t, tree(#t)) | leaf }
 
-fn insert {
-    (v, leaf) {
-        branch(leaf, v, leaf)
-    }
-    (v, x = branch(left, v, right)) {
-        x
-    }
-    (v, branch(left, u, right)) {
-        if (v < u) {
-            branch(insert(v, left), u, right)
-        } else {
-            branch(left, u, insert(v, right))
+    fn insert {
+        (v, leaf) {
+            branch(leaf, v, leaf)
+        }
+        (v, x = branch(left, v, right)) {
+            x
+        }
+        (v, branch(left, u, right)) {
+            if (v < u) {
+                branch(insert(v, left), u, right)
+            } else {
+                branch(left, u, insert(v, right))
+            }
         }
     }
-}
-
-insert(1, insert(3, insert(2, insert(4, leaf))));
+in
+    print(insert(1, insert(3, insert(2, insert(4, leaf)))))
 ```
 is
 ```
@@ -87,8 +88,8 @@ want to constrain the types in a typedef more tightly. For example:
 ```
 typedef named_list(#t) { named(list(char), list(#t)) }
 ```
-Additionally, the pseudo-type `string` is provided as an alias for `list(char)` so the following
-example does exactly the same thing as the previous one:
+I plan to add the pseudo-type `string` as an alias for `list(char)` so the following
+example would do exactly the same thing as the previous one:
 ```
 typedef named_list(#t) { named(string, list(#t)) }
 ```
@@ -114,5 +115,34 @@ fn len_or_val {
 }
 ```
 Which is of type `either(int, list(#a)) -> int`.
+
+Another great example is the `maybe` type
+
+```
+typedef maybe(#t) { nothing | some(#t) }
+```
+This can be very useful when writing functions like a dictionary lookup that can
+legitimately fail to find a value. Rather than relying on some special out-of-bounds
+value, or causing an error in this situation, you return a maybe of the value, forcing
+your caller to handle the situation:
+
+```
+// lookup:: dict(#k, #v) -> #k -> maybe(#t)
+let
+    fn lookup(dict, key) {
+        ....
+        some(value)
+        ...
+        nothing
+    }
+in
+    ...
+    switch(lookup(d, k)) {
+        (some(v)) { // handle success
+        }
+        (nothing) { // handle failure
+        }
+    }
+```
 
 Next: [Print](Print)
