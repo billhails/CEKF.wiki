@@ -17,11 +17,14 @@ Consider a fairly complex typedef like a tree:
 typedef tree(#k, #v) { leaf | node(tree(#k, #v), #k, #v, tree(#k #v)) }
 ```
 
+### Printer Generation
+
 in order to print this, we need to generate a function that knows its structure, and call that.
 
-However this function can't know the types of `#k` and `#v` at compile time, so will need to be
-passed those at run-time. This is a great candidate for [currying](currying). If we arrange that all such
-print functions take the think to be printed last, for example:
+However we can't know the types of `#k` and `#v` at the time we're generating the function, so we will need to
+pass in functions to print those types when we know what they are. This is a great candidate
+for [currying](currying). If we arrange that all such
+print functions take the thing to be printed last, for example:
 
 ```
 fn print$tree(printK, printV, tree) {
@@ -29,9 +32,17 @@ fn print$tree(printK, printV, tree) {
 }
 ```
 
+This stage I'm calling "printer generation" - abstract functions are created with one argument
+for each abstract type, plus the thing to be printed.
+
+### Printer Compilation
+
 Then at the point the print function is being type-checked, it can be invoked with all but the
 last argument, specialising it for the particular types in that use case and returning a function
 of one argument that will print it.
+
+This stage I'm calling "printer compilation" the actual concrete printer function is "compiled" from
+simpler functions.
 
 ```
 printer = print$tree(print$string, print$int)
