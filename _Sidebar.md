@@ -6,6 +6,7 @@
 * [Variables](Variables)
 * [Lists](Lists)
 * [Strings and Chars](Strings-and-Chars)
+* [Tuples](tuples)
 * [Functions](Functions)
    * [Closure](Closure)
    * [Currying](Currying)
