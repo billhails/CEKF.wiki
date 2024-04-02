@@ -57,4 +57,25 @@ printer = print$tree(print$string, print$list(print$foo))
 And the type checker helpfully does all of this for you at the point of the print call,
 while the types are known.
 
+Just to give a better idea of how this is all working, the intermediate (ANF) code
+to print a list of tuples of ints and strings:
+
+```
+[#("anne", 1), #("betty", 2)]
+```
+
+Looks like
+
+```scheme
+((lambda (x$0)
+   (let (anf$1
+         (let (anf$3 (print$tuple$2 print$string print$int))
+           (print$list anf$3)))
+     (let (anf$2 (anf$1 x$0))
+       (let (anf$0 (putc "\n")) x$0))))
+ value)
+```
+
+(`value` is the value to print)
+
 Next: [Here](Here)
