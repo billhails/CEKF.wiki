@@ -24,4 +24,4 @@ is how to build strings from chars, and
 ```
 prints as `"Hi"`.
 
-Next: [Functions](Functions)
+Next: [Tuples](tuples)
