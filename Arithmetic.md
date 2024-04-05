@@ -6,8 +6,12 @@ Standard operators are
 * `%` modulus
 * `**` exponentiation
 
-Currently F♮ only supports integer arithmetic but that is likely to change soon, there is
-already support for arbitrary sized integers, if F♮ is run with the `--bigint` command-line switch. This is slower so is disabled by default.
-I'd like to add precision-preserving rationals, floats (irrationals) and complex numbers.
+F♮ supports the following numeric types:
+
+* integers - fixed size ints
+* bigints - arbitrary sized integers if the `--bigint` option is provided on the command-line
+* rationals - precision-preserving rational numbers if the `--rational` option is provided on the command-line
+
+Plans are afoot to add irrationals (floats) and complex numbers.
 
 Next: [Booleans](Booleans)
