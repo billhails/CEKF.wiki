@@ -21,8 +21,8 @@ typedef tree(#k, #v) { leaf | node(tree(#k, #v), #k, #v, tree(#k, #v)) }
 
 in order to print this, we need to generate a function that knows its structure, and call that.
 
-However we can't know the types of `#k` and `#v` at the time we're generating the function, so we will need to
-pass in functions to print those types when we know what they are. This is a great candidate
+However we can't know the types of `#k` and `#v` at the time we're generating the function, so it will need to
+accept functions to print those types when we know what they are. This is a great candidate
 for [currying](currying). If we arrange that all such
 print functions take the thing to be printed last, for example:
 
