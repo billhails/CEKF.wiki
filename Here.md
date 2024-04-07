@@ -1,5 +1,5 @@
 The special construct `here` takes a function of one argument and passes it the current continuation as a function
-so that calling the current continuation is equivalent to returning through `here`.
+of one argument, so that calling that argument function is equivalent to returning through `here`.
 An example may make this clearer (or might not, continuations are notoriously tricky to get your head around at first :grin:)
 
 ```
