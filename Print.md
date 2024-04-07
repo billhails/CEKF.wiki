@@ -27,16 +27,16 @@ for [currying](currying). If we arrange that all such
 print functions take the thing to be printed last, for example:
 
 ```
-fn print$tree {
+fn print_tree {
   (printK, printV, tree(l, k, v, r)) {
     puts("tree(")
-    print$tree(printK, printV, l);
+    print_tree(printK, printV, l);
     puts(", ");
     printK(k);
     puts(", ");
     printV(v);
     puts(", ");
-    print$tree(printK, printV, r);
+    print_tree(printK, printV, r);
     puts(")");
   }
   (_, _, leaf) { puts("leaf") }
@@ -56,13 +56,13 @@ This stage I'm calling "printer compilation" the actual concrete printer functio
 simpler functions.
 
 ```
-printer = print$tree(print$string, print$int)
+printer = print_tree(print_string, print_int)
 ```
 The advantage of doing it this way is that those argument functions have exactly the same
 behaviour, so when printing a tree of strings to lists of `foo` it's just
 
 ```
-printer = print$tree(print$string, print$list(print$foo))
+printer = print_tree(print_string, print_list(print_foo))
 ```
 
 And the type checker helpfully does all of this for you at the point of the print call,
@@ -88,5 +88,13 @@ Looks like
 ```
 
 (`value` is the value to print)
+
+Translating that back into F-Natural, it would look something like:
+
+```
+fn (x0) {
+  print_list(print_tuple(print_string, print_int))(x0)
+}(value)
+```
 
 Next: [Here](Here)
