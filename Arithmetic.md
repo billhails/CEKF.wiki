@@ -8,9 +8,8 @@ Standard operators are
 
 F♮ supports the following numeric types:
 
-* integers - fixed size ints
-* bigints - arbitrary sized integers if the `--bigint` option is provided on the command-line
-* rationals - precision-preserving rational numbers if the `--rational` option is provided on the command-line
+* arbitrary sized integers - ints are promoted individually to bigints if an arithmetic operation overflows.
+* rationals - precision-preserving rational numbers - division of integers where the result is not an integer produces a rational.
 
 Plans are afoot to add irrationals (floats) and complex numbers.
 
