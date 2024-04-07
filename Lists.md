@@ -42,4 +42,8 @@ Returns all but the first element of the list:
 
 It is a run-time error to take the head or tail of an empty list.
 
+> given lists are types, these "head" and "tail" operations are much less useful than they would be in a lisp
+> where because they combine (`<>>` is "caddr" for example) they would be useful indeed. I may remove
+> them later to re-use them elsewhere, maybe for binary tree walking.
+
 Next: [Strings and Chars](Strings-and-Chars)
