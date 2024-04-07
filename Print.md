@@ -27,8 +27,19 @@ for [currying](currying). If we arrange that all such
 print functions take the thing to be printed last, for example:
 
 ```
-fn print$tree(printK, printV, tree) {
-    ....
+fn print$tree {
+  (printK, printV, tree(l, k, v, r)) {
+    puts("tree(")
+    print$tree(printK, printV, l);
+    puts(", ");
+    printK(k);
+    puts(", ");
+    printV(v);
+    puts(", ");
+    print$tree(printK, printV, r);
+    puts(")");
+  }
+  (_, _, leaf) { puts("leaf") }
 }
 ```
 
