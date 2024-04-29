@@ -136,7 +136,7 @@ is rewritten internally to
 fn {
   (10, 11) { foo() }
   (11, 12) { bar() }
-}(x);
+}(x, y);
 ```
 by the parser before evaluation. Note that this allows the full expressiveness of composite functions
 in case statements.
