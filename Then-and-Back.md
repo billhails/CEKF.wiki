@@ -32,8 +32,6 @@ succeeds and the expression prints `x` which is now 4.
 Here's a more involved example, generating pythagorean triples where x squared plus y squared equals z squared.
 
 ```
-fn square(x) { x * x }
-
 fn integers_from(n) {
    n then integers_from(n + 1)
 }
@@ -47,7 +45,7 @@ fn pythagorean_triples() {
     z = integers_from(1);
     x = integers_between(1, z);
     y = integers_between(x, z);
-    require(square(x) + square(y) == square(z));
+    require(x ** 2 + y ** 2 == z ** 2);
     [x, y, z];
 }
 ```
