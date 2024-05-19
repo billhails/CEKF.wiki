@@ -16,7 +16,7 @@ typedef dictionary(#t, #u) { leaf | branch(dictionary(#t, #u), #(#t, #u), dictio
 ```
 And you might implement an insert function for it. A generic print function would normally be defined
 automatically for that new type (see [Implementation](#Implementation) below). However that generic
-print function will necessarily reveal unnecessary details about your implementation to your users,
+print function will often reveal unnecessary details about your implementation to your users,
 for example
 
 ```
@@ -65,11 +65,11 @@ After which `print(insert(1, "Hello", insert(2, goodbye, leaf)))` will produce:
 }
 ```
 Note the arguments to the print function: there is one argument for each abstract type, itself a
-function that will print that type (without a trailing newline). They are followed by the actual
-object to be printed. Since your print function can be passed as argument to other print functions
-(if your dictionary was used as a component in a larger type,) it too should refrain from generating
-a final trailing newline. The final newline is appended by the top-level `print` statement, or by
-users of your function. It is considered good form to return the value that was printed.
+function of one argument that will print that type (without a trailing newline). They are followed
+by the actual object to be printed. Since your print function can be passed as argument to other print
+functions (if your dictionary was used as a component in a larger type,) it too should refrain from
+generating a final trailing newline. The final newline is appended by the top-level `print` command,
+or by users of your function. It is considered good form to return the value that was printed.
 
 Note also the use of some until-now undocumented helper functions that are built in to the language
 
