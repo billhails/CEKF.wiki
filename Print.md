@@ -114,13 +114,14 @@ fn print_tree {
 ```
 
 This stage I'm calling "printer generation" - abstract functions are created with one argument
-for each abstract type, plus the thing to be printed.
+for each abstract type, plus the thing to be printed (unless there exists a user-defined print
+function).
 
 ### Printer Compilation
 
 Then at the point the print function is being type-checked, it can be invoked with all but the
 last argument, specialising it for the particular types in that use case and returning a function
-of one argument that will print it.
+of one argument that will print that argument.
 
 This stage I'm calling "printer compilation" the actual concrete printer function is "compiled" from
 simpler functions.
