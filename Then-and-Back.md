@@ -49,7 +49,7 @@ fn pythagorean_triples() {
     [x, y, z];
 }
 ```
-
+Next: [Namespaces](Namespaces)
 The first call to `pythagorean_triples` returns the list `[3, 4, 5]`, but if repeatedly backtracked through
 will continue to produce all pythagorean triples. Note that `then` does not evaluate its rhs until it is
 backtracked through, so `integers_from` is not a runaway recursion.
