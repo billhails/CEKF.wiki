@@ -69,7 +69,7 @@ function of one argument that will print that type (without a trailing newline).
 by the actual object to be printed. Since your print function can be passed as argument to other print
 functions (if your dictionary was used as a component in a larger type,) it too should refrain from
 generating a final trailing newline. The final newline is appended by the top-level `print()` command,
-or by users of your function. It is considered good form to return the value that was printed.
+or by users of your function. It is also considered good form to return the value that was printed.
 
 Note also the use of some until-now undocumented helper functions that are built in to the language
 
