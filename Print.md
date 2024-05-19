@@ -6,6 +6,76 @@ Typedefs will print showing their constructors, so `true` and `false` will displ
 *provided* that the `print` function is in the scope of the `typedef`. Outside of that scope it will print a
 generic vector representation of the structure without type information (there is no run-time type information).
 
+## User-defined Print Functions
+
+The keyword `print` can also be used to define a function that will print a user-defined type.
+The syntax is: `print <typename> <function>` For example you might define a dictionary type:
+
+```
+typedef dictionary(#t, #u) { leaf | branch(dictionary(#t, #u), #(#t, #u), dictionary(#t, #u)) }
+```
+Any you might implement an insert function for it. A generic print function would normally be defined
+for that new type (see [Implementation](#Implementation) below). However that generic print function
+will necessarily reveal unnecessary details about your implementation to your users, for example
+
+```
+print(insert(1, "Hello", insert(2, goodbye, leaf)));
+```
+
+Would produce something like:
+
+```
+branch(leaf, #(1, "hello"), branch(leaf, #(2, "goodbye"), leaf))
+```
+
+You can override that by providing your own print function, which must be at the same level as (alongside)
+the `typedef`, as follows:
+
+```
+print dictionary(pt, pu, d) {
+    let
+        fn pd {
+            (leaf) | { [] }
+            (branch(l, #(t, u), r)) {
+                pd(l);
+                puts("  ");
+                pt(t);
+                puts(": ");
+                pu(u);
+                puts("\n");
+                pd(r);
+                []
+            }
+        }
+    in
+        puts("{\n");
+        pd(d);
+        puts("}");
+        d;
+}
+```
+
+After which `print(insert(1, "Hello", insert(2, goodbye, leaf)))` will produce:
+
+```
+{
+  1: "hello"
+  2: "goodbye"
+}
+```
+Note the arguments to the print function: there is one argument for each abstract type, itself a
+function that will print that type (without a trailing newline). They are followed by the actual
+object to be printed. Since your print function can be passed as argument to other print functions
+(if your dictionary was used as a component in a larger type,) it too should refrain from generating
+a final trailing newline. The final newline is appended by the top-level `print` statement, or by
+users of your function. It is considered good form to return the value that was printed.
+
+Note also the use of some until-now undocumented helper functions that are built in to the language
+
+* `puts` takes a single string and prints it, without quotes, expanding escape sequences like "\n" etc.
+* `putn` prints a single number.
+* `putv` will print the unadorned raw form of any value.
+
 ## Implementation
 
 Although out of scope for a description of the language, I think the implementation is pretty cool, so I'll
