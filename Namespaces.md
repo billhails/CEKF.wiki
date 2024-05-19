@@ -12,5 +12,5 @@ contents of the nominated file. The functions, types and type constructors defin
 by prepending them with the namespace and a dot.
 
 Files to be imported as namespaces must consist only of typedefs, functions and declarations at the top-level.
-No nests or `let`/`in` constructs are valid at the top-level. user-defined print functions (see [Print](Print))
+No nests or `let`/`in` constructs are valid at the top-level. User-defined print functions (see [Print](Print))
 are also valid in namespaces.
