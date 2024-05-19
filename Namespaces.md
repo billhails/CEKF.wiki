@@ -4,8 +4,10 @@ Namespaces are separate files that can be included by using the `import` stateme
 let
     import "maybe.fn" as maybe;
 in
-    maybe.some("fun")
+    print(maybe.some("fun"))
 ```
+
+prints `some("fun")`
 
 The `as` part is *not* optional, in this example it defines the symbol `maybe` to be the namespace populated with the
 contents of the nominated file. The functions, types and type constructors defined in that file become available
