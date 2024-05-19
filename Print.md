@@ -74,6 +74,8 @@ or by users of your function. It is also considered good form to return the valu
 Note also the use of some until-now undocumented helper functions that are built in to the language
 
 * `puts` takes a single string and prints it, without quotes, expanding escape sequences like "\n" etc.
+* `putc` takes a single character and prints it, without quotes, expanding escape sequences like '\n' etc.
+  This is more efficient for single characters.
 * `putn` prints a single number.
 * `putv` will print the unadorned raw form of any value.
 
