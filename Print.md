@@ -1,6 +1,6 @@
 # Printing
 
-The `print` command will print a value.
+The `print()` command will print a value.
 
 Typedefs will print showing their constructors, so `true` and `false` will display as `true` and `false` etc.
 *provided* that the `print` command is in the scope of the `typedef`. Outside of that scope it will print a
@@ -68,7 +68,7 @@ Note the arguments to the print function: there is one argument for each abstrac
 function of one argument that will print that type (without a trailing newline). They are followed
 by the actual object to be printed. Since your print function can be passed as argument to other print
 functions (if your dictionary was used as a component in a larger type,) it too should refrain from
-generating a final trailing newline. The final newline is appended by the top-level `print` command,
+generating a final trailing newline. The final newline is appended by the top-level `print()` command,
 or by users of your function. It is considered good form to return the value that was printed.
 
 Note also the use of some until-now undocumented helper functions that are built in to the language
