@@ -14,7 +14,7 @@ The syntax is: `print <typename> <function>` For example you might define a dict
 ```
 typedef dictionary(#t, #u) { leaf | branch(dictionary(#t, #u), #(#t, #u), dictionary(#t, #u)) }
 ```
-Any you might implement an insert function for it. A generic print function would normally be defined
+And you might implement an insert function for it. A generic print function would normally be defined
 for that new type (see [Implementation](#Implementation) below). However that generic print function
 will necessarily reveal unnecessary details about your implementation to your users, for example
 
