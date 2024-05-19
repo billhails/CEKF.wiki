@@ -1,9 +1,9 @@
 # Printing
 
-The `print` function will print a value.
+The `print` command will print a value.
 
 Typedefs will print showing their constructors, so `true` and `false` will display as `true` and `false` etc.
-*provided* that the `print` function is in the scope of the `typedef`. Outside of that scope it will print a
+*provided* that the `print` command is in the scope of the `typedef`. Outside of that scope it will print a
 generic vector representation of the structure without type information (there is no run-time type information).
 
 ## User-defined Print Functions
@@ -15,8 +15,9 @@ The syntax is: `print <typename> <function>` For example you might define a dict
 typedef dictionary(#t, #u) { leaf | branch(dictionary(#t, #u), #(#t, #u), dictionary(#t, #u)) }
 ```
 And you might implement an insert function for it. A generic print function would normally be defined
-for that new type (see [Implementation](#Implementation) below). However that generic print function
-will necessarily reveal unnecessary details about your implementation to your users, for example
+automatically for that new type (see [Implementation](#Implementation) below). However that generic
+print function will necessarily reveal unnecessary details about your implementation to your users,
+for example
 
 ```
 print(insert(1, "Hello", insert(2, goodbye, leaf)));
