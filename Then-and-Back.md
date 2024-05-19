@@ -49,7 +49,7 @@ fn pythagorean_triples() {
     [x, y, z];
 }
 ```
-Next: [Namespaces](Namespaces)
+
 The first call to `pythagorean_triples` returns the list `[3, 4, 5]`, but if repeatedly backtracked through
 will continue to produce all pythagorean triples. Note that `then` does not evaluate its rhs until it is
 backtracked through, so `integers_from` is not a runaway recursion.
@@ -62,3 +62,4 @@ recently executed `then` anywhere in the code.
 > Under the hood this is an implementation of the construct `amb` from the classic
 > [SICP (Ch 4, S 3)](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book-Z-H-28.html#%_sec_4.3)
 
+Next: [Namespaces](Namespaces)
