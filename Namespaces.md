@@ -1,8 +1,8 @@
-Namespaces are separate files that can be included by using the `import` statement in the `let` part of a file. For example
+Namespaces are separate files that can be included by using the `link` statement in the `let` part of a file. For example
 
 ```
 let
-    import "maybe.fn" as maybe;
+    link "maybe.fn" as maybe;
 in
     print(maybe.some("fun"))
 ```
@@ -14,5 +14,5 @@ contents of the nominated file. The functions, types and type constructors defin
 by prepending them with the namespace and a dot.
 
 Files to be imported as namespaces must consist only of typedefs, functions and declarations at the top-level.
-No nests or `let`/`in` constructs are valid at the top-level. User-defined print functions (see [Print](Print))
-are also valid in namespaces.
+No nests or `let`/`in` constructs are valid at the top-level of a namespace file. User-defined print functions
+(see [Print](Print)) are also valid in namespaces.
