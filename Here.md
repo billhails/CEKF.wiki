@@ -4,17 +4,20 @@ An example may make this clearer (or might not, continuations are notoriously tr
 
 ```
 let
-    fn funky(k) { k(3) }
+    fn funky(k) { k(4) }
 in
     3 + here fn(k) {
         if (funky(k)) {
-            4
-        } else {
             5
+        } else {
+            6
         }
     }
 ```
-returns `6` (`3 + 3`).
+returns `7` (`3 + 4`). So the `here` invokes the anonymous function with a continuation `k`, and the anonymous function
+calls `funky` in the conditional of an `if` statement. But because `funky` calls its continuation with argument `4` this
+value pops out as the value of the `here`, bypassing the rest of the anonymous function, and that `4` gets added to `3`
+and printed: `7`.
 
 A continuation is first class like any other function and can be passed to other functions,
 stored in variables, called later etc. Simply put, continuations are first-class return statements.
