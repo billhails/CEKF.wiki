@@ -148,4 +148,26 @@ in
     }
 ```
 
+## Named Fields
+
+While the type declarations described above are suitable for most purposes, it is sometimes useful
+to be able to explicitly name the components of a constructor. So there is an alternative syntax
+for a constructor within a `typedef` as follows:
+
+```
+typedef named_list(#t) { nl{ name: list(char), list: list(#t) } | ... }
+```
+
+This form of constructor with curly braces instead of round braces and tags identifying each component
+can be freely mixed with the other style in a single `typedef`. Being able to name the fields means
+you don't have to add explicit wildcards for the components you aren't interested in when pattern
+matching:
+
+```
+fn plintName (nl{ name: x }) { print(x) }
+```
+
+The downside of this type of constructor is that they cannot be curried as normal constructors can.
+
+
 Next: [Print](Print)
