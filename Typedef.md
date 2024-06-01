@@ -169,5 +169,8 @@ fn plintName (nl{ name: x }) { print(x) }
 
 The downside of this type of constructor is that they cannot be curried as normal constructors can.
 
+```
+x = nl{ name: "mine", list: [1, 2, 3] }; // all fields must be supplied.
+```
 
 Next: [Print](Print)
