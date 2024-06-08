@@ -21,7 +21,7 @@ separate clauses within the composite function, like a case statement.
 * Formal arguments can be symbols, constants, tuples, or structures such as lists.
   * When the formal argument is a constant like `0`, the actual argument must equal the formal argument.
   * When the formal argument is a symbol like `f`, it is bound to its actual argument in the normal way.
-  * When the formal argument is a structure containing variables like `h @ t`, the actual argument must
+  * When the formal argument is a structure containing variables, for example `h @ t`, the actual argument must
     match the structure of the formal argument and the equivalent components of the actual argument are
     bound to the variables.
   * When the formal argument is a tuple, it behaves much like a structure.
