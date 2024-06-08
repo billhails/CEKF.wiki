@@ -88,13 +88,11 @@ want to constrain the types in a typedef more tightly. For example:
 ```
 typedef named_list(#t) { named(list(char), list(#t)) }
 ```
-I plan to add the pseudo-type `string` as an alias for `list(char)` so the following
-example would do exactly the same thing as the previous one:
+The pseudo-type `string` is an alias for `list(char)` so the following
+example will do exactly the same thing as the previous one:
 ```
 typedef named_list(#t) { named(string, list(#t)) }
 ```
-
-**caveat** the string alias doesn't exist yet.
 
 ## Mixed Types
 It was noted earlier that lists for example can only be of a single type, but the `typedef`
