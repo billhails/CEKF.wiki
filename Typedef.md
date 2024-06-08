@@ -170,5 +170,22 @@ The downside of this type of constructor is that they cannot be curried as norma
 ```
 x = nl{ name: "mine", list: [1, 2, 3] }; // all fields must be supplied.
 ```
+## Aliases
+
+There exists a very primitive aliasing system for types, basically
+
+```
+alias <name> = <type>;
+```
+
+so for example the `string` alias mentioned earlier is defined in the preamble as
+
+```
+alias string = list(char);
+```
+
+Really the aliasing system was only defined to support that single use-case, you
+can't currently even access aliases defined in another namespace.
+I may extend it later to allow that, and to take arguments.
 
 Next: [Print](Print)
