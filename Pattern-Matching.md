@@ -14,7 +14,7 @@ fn map {
 ```
 (see [Lists](Lists) for details of `[]` and `@`)
 
-# Points to Note
+## Points to Note
 * The function is defined with a name, but the alternative arguments and function bodies are in
 separate clauses within the composite function, like a case statement.
 * The alternative arguments must agree in number and type.
@@ -59,7 +59,7 @@ The original functional algorithm for quicksort was pilfered from
 that is written in swift, and it's nice that our implementation is more succinct, readable and importantly
 more generic than that.
 
-# Wildcard
+## Wildcard
 
 Function arguments also admit the "wildcard" symbol `_`. This behaves as a constant which
 will match anything and, because it is a constant it doesn't get bound in the body of the function
@@ -75,6 +75,8 @@ fn len {
 ```
 This `len` ignores the value in the head of the list.
 
+## Named Structures
+
 The structure in a formal argument to a composite function can be given an alias with `=`. This is only 
 necessary if you want to both access the components and treat the structure as a whole (to avoid copying it.)
 For example:
@@ -89,7 +91,7 @@ fn foo {
 In the second function clause, `h` and `t` are bound to the head and tail of the list as usual, but
 additionally `x` is bound to the whole argument `h @ t`.
 
-# Pseudo-unification
+## Pseudo-unification
 
 Given the pattern matching done by composite functions, we can get a little extra functionality by allowing
 duplicate variables in the formal arguments. If a duplicate variable is seen, then the value must be the same
@@ -105,7 +107,7 @@ fn member { // is x a member of a list
 In the second clause, if the value being searched for, `x`, matches the value at the head of the list, then
 the result is `true`.
 
-# Shared Bodies
+## Shared Bodies
 
 In some cases different matches may require exactly the same function body. In this circumstance you can
 supply the matches separated by `|` characters and a single function body. Variables mentioned in the body
@@ -122,7 +124,7 @@ fn {
 
 Note that the overall order of the matches is still important and is preserved.
 
-# Case Statements
+## Case Statements
 
 A trivial addition to the language, the construct
 ```
@@ -141,7 +143,7 @@ fn {
 by the parser before evaluation. Note that this allows the full expressiveness of composite functions
 in case statements.
 
-# implementation
+## implementation
 
 Under the hood the pattern matching is done by converting the matrix of all arguments to a nest of case statements so it is fairly efficient.
 
