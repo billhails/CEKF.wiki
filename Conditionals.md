@@ -8,8 +8,10 @@ if (12 < 14) {
 ```
 is `20`.
 
+
 Because of [strict type checking](Strong-Implicit-Type-Checking) the types of the two branches of the `if`
-must agree, and there must be an `else` branch.
+must agree, and there must be an `else` branch. Also the curly braces are mandatory.
+
 
 we also have `else if`:
 ```
