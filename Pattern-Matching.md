@@ -143,7 +143,7 @@ fn {
 by the parser before evaluation. Note that this allows the full expressiveness of composite functions
 in case statements.
 
-## unsafe functions
+## Unsafe Functions
 
 It's quite possible to create a function that could fail to match its argument entirely, resulting in
 a run-time error, and in fact sometimes that is desirable. For example a function like `head` that
@@ -165,7 +165,7 @@ unsafe switch(foo()) { (h @ _) { h } }
 Currently it's *not* an error to declare a safe function as unsafe, but I consider that a bug and
 will be looking to fix it.
 
-## implementation
+## Implementation
 
 Under the hood the pattern matching is done by converting the matrix of all arguments to a nest of case statements so it is fairly efficient.
 
