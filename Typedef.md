@@ -124,7 +124,7 @@ typedef maybe(#t) { nothing | some(#t) }
 ```
 This can be very useful when writing functions like a dictionary lookup that can
 legitimately fail to find a value. Rather than relying on some special out-of-bounds
-value, or causing an error in this situation, you return a maybe of the value, forcing
+value, or causing an error in this situation, you return a `maybe` of the value, forcing
 your caller to handle the situation:
 
 ```
