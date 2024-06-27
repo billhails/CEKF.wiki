@@ -161,9 +161,7 @@ and
 ```
 unsafe switch(foo()) { (h @ _) { h } }
 ```
-
-Currently it's *not* an error to declare a safe function as unsafe, but I consider that a bug and
-will be looking to fix it.
+Of course it is also an error to declare a safe function unsafe.
 
 ## Implementation
 
