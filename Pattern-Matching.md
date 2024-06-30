@@ -131,6 +131,7 @@ A trivial addition to the language, the construct
 switch(x, y) {
   (10, 11) { foo() }
   (11, 12) { bar() }
+  (_,  _)  { baz() }
 }
 ```
 is rewritten internally to
@@ -138,6 +139,7 @@ is rewritten internally to
 fn {
   (10, 11) { foo() }
   (11, 12) { bar() }
+  (_,  _)  { baz() }
 }(x, y);
 ```
 by the parser before evaluation. Note that this allows the full expressiveness of composite functions
@@ -145,7 +147,7 @@ in case statements.
 
 ## Unsafe Functions
 
-It's quite possible to create a function that could fail to match its argument entirely, resulting in
+It's quite possible to create a function that could fail to match its arguments, resulting in
 a run-time error, and in fact sometimes that is desirable. For example a function like `head` that
 returns the first element on a list is necessarily undefined for the empty list (unless you use `maybe`).
 However you'll still want to know if you've accidentally created such a function. For that reason
@@ -161,10 +163,12 @@ and
 ```
 unsafe switch(foo()) { (h @ _) { h } }
 ```
-Of course it is also an error to declare a safe function unsafe.
+
+It is an error to declare a safe function unsafe.
 
 ## Implementation
 
 Under the hood the pattern matching is done by converting the matrix of all arguments to a nest of case statements so it is fairly efficient.
+The reference paper I used was [Pettersson 92](https://www.classes.cs.uchicago.edu/archive/2011/spring/22620-1/papers/pettersson92.pdf).
 
 Next: [Typedef](Typedef)
