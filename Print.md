@@ -168,7 +168,7 @@ Translating that back into F-Natural, it would look something like:
 
 ```
 fn (x0) {
-  print_list(print_tuple(print_string, print_int))(x0)
+  print_list(print_tuple_2(print_string, print_int))(x0)
 }(value)
 ```
 
