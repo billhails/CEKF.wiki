@@ -162,7 +162,7 @@ you don't have to add explicit wildcards for the components you aren't intereste
 matching:
 
 ```
-fn plintName (nl{ name: x }) { print(x) }
+fn printName (nl{ name: x }) { print(x) }
 ```
 
 The downside of this type of constructor is that they cannot be curried as normal constructors can.
