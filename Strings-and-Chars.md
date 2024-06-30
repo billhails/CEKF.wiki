@@ -24,4 +24,25 @@ is how to build strings from chars, and
 ```
 prints as `"Hi"`.
 
+## Unicode
+
+The language has basic Unicode support. Unicode characters outside of the ASCII range can be used in variable names
+and in literal strings and characters. The only supported encoding however is UTF-8. Unicode escape sequences
+of the form `\uxxx;` (where `xxx` is one or more hexadecimal digits) can also be used in strings and characters.
+
+Here's a small example from the tests.
+
+```
+let
+    link "listutils.fn" as list;
+
+    Σ = "abc\u03b1;\u03b2;\u03b3;";
+    Ψ = "abcαβγ";
+in
+    assert(list.length(Σ) == 6);
+    assert(list.length(Ψ) == 6);
+    assert(Σ == Ψ);
+    assert('\u03b1;' == 'α');
+```
+
 Next: [Tuples](tuples)
