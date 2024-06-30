@@ -19,6 +19,9 @@ calls `funky` in the conditional of an `if` statement. But because `funky` calls
 value pops out as the value of the `here`, bypassing the rest of the anonymous function, and that `4` gets added to `3`
 and printed: `7`.
 
+If that's still not clear, try mentally renaming `k` to `throw` in the example above. Although it's not the same thing
+as a try/catch, it reasonably explains the behaviour in that example.
+
 A continuation is first class like any other function and can be passed to other functions,
 stored in variables, called later etc. Simply put, continuations are first-class return statements.
 
