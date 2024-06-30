@@ -1,4 +1,4 @@
-Namespaces are separate files that can be included by using the `link` statement in the `let` part of a file. For example
+Namespaces are separate files that can be accessed by using the `link` statement in the `let` part of a file. For example
 
 ```
 let
