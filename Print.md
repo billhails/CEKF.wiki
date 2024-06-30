@@ -117,8 +117,9 @@ fn print_tree {
 ```
 
 This stage I'm calling "printer generation" - abstract functions are created with one argument
-for each abstract type, plus the thing to be printed (unless there exists a user-defined print
-function).
+for each abstract type, plus the thing to be printed.
+
+If there exists a user-defined print function however, a default printer is not generated.
 
 ### Printer Compilation
 
