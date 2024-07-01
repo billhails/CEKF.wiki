@@ -149,7 +149,7 @@ in case statements.
 
 It's quite possible to create a function that could fail to match its arguments, resulting in
 a run-time error, and in fact sometimes that is desirable. For example a function like `head` that
-returns the first element on a list is necessarily undefined for the empty list (unless you use `maybe`).
+returns the first element on a list is necessarily undefined for the empty list.
 However you'll still want to know if you've accidentally created such a function. For that reason
 such unsafe functions and switch statements which have a non-exhaustive pattern match must declare
 themselves as such using the keyword `unsafe`. Examples:
