@@ -98,18 +98,18 @@ typedef named_list(#t) { named(string, list(#t)) }
 It was noted earlier that lists for example can only be of a single type, but the `typedef`
 construct allows us to get around that restriction in a type safe way. For example:
 ```
-typedef either(#t, #u) { type_a(#t) | type_b(#u) }
+typedef either(#t, #u) { left(#t) | right(#u) }
 ```
 Allows us to create lists like:
 ```
-mix = [ type_a(1), type_a(2), type_b("hello"), type_b("goodbye") ];
+mix = [ left(1), left(2), right("hello"), right("goodbye") ];
 ```
 After this, the type of `mix` is `list(either(int, string))`. you could for example `map`
 over this list with a function like:
 ```
 fn len_or_val {
-    (type_a(v)) { v }
-    (type_b(v)) { length(v) }
+    (left(v)) { v }
+    (right(v)) { length(v) }
 }
 ```
 Which is of type `either(int, list(#a)) -> int`.
