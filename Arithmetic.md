@@ -13,6 +13,10 @@ F♮ supports the following numeric types:
 * irrationals - floating point numbers.
 * complex numbers - `-1 ** (1/2)` results in `1i`, complex numbers can be input as i.e. `(1 + 2i)`.
 
+The standard formats for literal floating point and integer decimals are recognised, hexadecimal integers are
+prefixed by `0x` or `0X`, additionally imaginary numbers (decimal, hex or float) have the suffix `i` (no space) and you can use
+underscores `_` within any sequence of digits to improve readability.
+
 Plans are afoot to support trig and log functions over the above.
 
 Next: [Booleans](Booleans)
