@@ -9,7 +9,7 @@ Standard operators are
 F♮ supports the following numeric types:
 
 * arbitrary sized integers - ints are promoted individually to bigints if an arithmetic operation overflows.
-* rationals - precision-preserving rational numbers - division of integers where the result is not an integer produces a rational.
+* rationals - precision-preserving rational numbers - division of integers where the result is not an integer produces a rational, and addition of rationals produces a rational or an integer: `2 + 1/2` is `5/2`.
 * irrationals - floating point numbers.
 * complex numbers - `-1 ** (1/2)` results in `1i`, complex numbers can be input as i.e. `(1 + 2i)`.
 
