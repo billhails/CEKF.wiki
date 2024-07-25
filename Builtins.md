@@ -49,3 +49,22 @@ typedef try(#f, #s) { failure(#f) | success(#s) }
 ```
 
 which allows flexibility in the type of error value (string or integer code are obvious alternatives).
+
+# SQLite
+
+Lightweight database access.
+
+* `sqlite3_open(string)` returns a `try` of a string error message and an opaque database handle (see i/o above for `try`).
+* `sqlite3_close(db_handle)` closes the database handle, if it is still open, always returns `true` currently.
+* `sqlite3_prepare(db_handle, string)` prepares an sql statement for execution. returns a try of an integer error code and an opaque stmt_handle.
+* `sqlite3_bind(stmt_handle, list(basic_type))` binds the arguments to the statement.
+* `sqlite3_fetch(stmt_handle)` executes the statement and/or returns the next row as a `maybe(list(basic_type))`.
+* `sqlite3_finalize(stmt_handle)` frees resources associated with the handle. Called automatically when the handle is garbage-collected, but it's a good idea to call it manually if you're creating a lot of statements.
+* `sqlite3_close(db_handle)` closes the database handle if it is still open.
+
+The `basic_type` mentioned above is defined in the preamble as
+
+```
+typedef basic_type { basic_null | basic_number(number) | basic_string(string) | basic_char(char) }
+```
+
