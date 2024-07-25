@@ -20,3 +20,5 @@ No nests or `let`/`in` constructs are valid at the top-level of a namespace file
 
 The path to the file to be linked is initially taken as relative to the parent file, but additional directories to be
 searched can be supplied on the command line with the `--include=dir` option.
+
+Next: [Built-Ins](Builtins)
