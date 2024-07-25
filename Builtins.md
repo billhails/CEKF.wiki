@@ -37,15 +37,21 @@ There are a number of I/O facilities implemented as built-ins, namely:
 * `fputs(file, string)`
 * `gets()` reads the next line from stdin up to `EOF` or `'\n'` and returns it, discarding any newline.
 * `fgets(file)` same for the argument file.
-* `open(string, io_mode)` attempts to open the file in the given mode (`io_read`, `io_write` or `io_append`). Returns a `try(string, opaque file handle)` where the string is the error if any.
+* `open(string, io_mode)` attempts to open the file in the given mode. Returns a `try(string, opaque file handle)` where the string is the error if any.
 * `close(file)` closes the file, returns `true`.
 
 to support i/o there are a couple of new types, one is a generic `opaque` type that is implemented in core and can be sub-typed. That is
 used to describe files.
-The other is a `try` type which is like `maybe` but treats failure as more of an error. It is defined in the preamble as:
+Another is a `try` type which is like `maybe` but treats failure as more of an error. It is defined in the preamble as:
 
 ```
 typedef try(#f, #s) { failure(#f) | success(#s) }
+```
+
+Lastly `io_mode` is a simple enum:
+
+```
+typedef io_mode { io_read | io_write | io_append }
 ```
 
 which allows flexibility in the type of error value (string or integer code are obvious alternatives).
