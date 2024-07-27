@@ -39,6 +39,9 @@ There are a number of I/O facilities implemented as built-ins, namely:
 * `fgets(file)` same for the argument file.
 * `open(string, io_mode)` attempts to open the file in the given mode. Returns a `try(string, opaque file handle)` where the string is the error if any.
 * `close(file)` closes the file, returns `true`.
+* `opendir(path)` attempts to open the argument directory name for reading. returns a `try` of a string error message and an opaque directory handle.
+* `readdir(dir)` attempts to read the next entry from the open directory handle, returns a `maybe(string)` of the file name.
+* `closedir(dir)` closes the directory handle. It is a no-op if the handle is already closed. returns `true`.
 
 to support i/o there are a couple of new types, one is a generic `opaque` type that is implemented in core and can be sub-typed. That is
 used to describe files.
