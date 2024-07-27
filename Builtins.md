@@ -50,14 +50,13 @@ Another is a `try` type which is like `maybe` but treats failure as more of an e
 ```
 typedef try(#f, #s) { failure(#f) | success(#s) }
 ```
+which allows flexibility in the type of error value (string or integer code are obvious alternatives).
 
 Lastly `io_mode` is a simple enum:
 
 ```
 typedef io_mode { io_read | io_write | io_append }
 ```
-
-which allows flexibility in the type of error value (string or integer code are obvious alternatives).
 
 # SQLite
 
