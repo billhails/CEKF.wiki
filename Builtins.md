@@ -98,7 +98,7 @@ The `args(n)` function returns the nth command-line argument passed to the execu
 only has access to arguments after that point on the command line. The first such arg is index 0. The result is a `maybe(string)`
 which is `nothing` if the index is out of range.
 
-## Getenv
+# Getenv
 
 Read-only access to the environment is provided by `getenv` which takes the `string` name of the environment variable
 and returns a `maybe(string)` of the value.
