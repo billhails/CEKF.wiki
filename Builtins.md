@@ -31,17 +31,17 @@ There are a number of I/O facilities implemented as built-ins, namely:
 * `fgetc(file)` returns the next character from the file.
 * `putn(number)` writes the number to stdout.
 * `fputn(file, number)` writes the number to the file.
-* `putv(any)` writes any type of argument to stdout.
-* `fputv(file, any)` you guessed it.
+* `putv(any)` writes any type of argument (unformatted) to stdout.
+* `fputv(file, any)` writes any type of argument (unformatted) to the file.
 * `puts(string)` puts the string of characters to stdout.
-* `fputs(file, string)`
+* `fputs(file, string)` puts the string of characters to the file.
 * `gets()` reads the next line from stdin up to `EOF` or `'\n'` and returns it, discarding any newline.
-* `fgets(file)` same for the argument file.
-* `open(string, io_mode)` attempts to open the file in the given mode. Returns a `try(string, opaque file handle)` where the string is the error if any.
-* `close(file)` closes the file, returns `true`.
+* `fgets(file)` same as `gets` but for the argument file.
+* `open(string, io_mode)` attempts to open the file in the given mode (see below). Returns a `try(string, opaque file handle)` where the string is the error if any.
+* `close(file)` closes the file if open. It is a no-op if the file is already closed. Returns `true`.
 * `opendir(path)` attempts to open the argument directory name for reading. returns a `try` of a string error message and an opaque directory handle.
 * `readdir(dir)` attempts to read the next entry from the open directory handle, returns a `maybe(string)` of the file name.
-* `closedir(dir)` closes the directory handle. It is a no-op if the handle is already closed. returns `true`.
+* `closedir(dir)` closes the directory handle. It is a no-op if the handle is already closed. Returns `true`.
 * `ftype(path)` returns a try (see below) of a string error message and a `ftype_type`
 
 to support the i/o built-ins there are a few new types, one is a generic `opaque` type
