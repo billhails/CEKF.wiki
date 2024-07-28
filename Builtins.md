@@ -5,7 +5,7 @@ it's only at compile time currently, and the following functionality is provided
 
 the built-in function `rand` takes a floating point number between 0.0 and 1.0 and returns
 a floating point number in the same range. It is in no way cryptographically secure and
-uses the most basic RNG algorithm I could find, but it works and is useful.
+uses the most basic RNG algorithm I could find, but it works.
 
 # Assertions
 
