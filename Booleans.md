@@ -71,4 +71,6 @@ if (mag(a) < mag(b)) { lt } else { gt }
 
 and `mag` is just the distance from the origin on the number plane.
 
+> This might be crazy.
+
 Next: [Conditionals](Conditionals)
