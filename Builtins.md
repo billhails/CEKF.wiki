@@ -46,7 +46,7 @@ There are a number of I/O facilities implemented as built-ins, namely:
 
 to support the i/o built-ins there are a few new types, one is a generic `opaque` type
 implemented in core that can be sub-typed. That is
-used to describe file and directory handles )ase well as database and statement handles for the sqlite extension).
+used to describe file and directory handles (as well as database and statement handles for the sqlite extension).
 Another is a `try` type which is like `maybe` but treats failure as more of an error. It is defined in the preamble as:
 
 ```
