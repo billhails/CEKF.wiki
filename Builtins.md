@@ -42,20 +42,36 @@ There are a number of I/O facilities implemented as built-ins, namely:
 * `opendir(path)` attempts to open the argument directory name for reading. returns a `try` of a string error message and an opaque directory handle.
 * `readdir(dir)` attempts to read the next entry from the open directory handle, returns a `maybe(string)` of the file name.
 * `closedir(dir)` closes the directory handle. It is a no-op if the handle is already closed. returns `true`.
+* `ftype(path)` returns a try (see below) of a string error message and a `ftype_type`
 
-to support i/o there are a couple of new types, one is a generic `opaque` type that is implemented in core and can be sub-typed. That is
-used to describe files.
+to support the i/o built-ins there are a few new types, one is a generic `opaque` type
+implemented in core that can be sub-typed. That is
+used to describe file and directory handles )ase well as database and statement handles for the sqlite extension).
 Another is a `try` type which is like `maybe` but treats failure as more of an error. It is defined in the preamble as:
 
 ```
 typedef try(#f, #s) { failure(#f) | success(#s) }
 ```
-which allows flexibility in the type of error value (string or integer code are obvious alternatives).
+which allows flexibility in the type of error value (string error message or integer error code are obvious alternatives).
 
-Lastly `io_mode` is a simple enum:
+`io_mode` is a simple enum:
 
 ```
 typedef io_mode { io_read | io_write | io_append }
+```
+
+`ftype_type` is another simple enum
+
+```
+typedef ftype_type {
+    ftype_socket   // socket
+  | ftype_symlink  // symbolic link
+  | ftype_regular  // regular file
+  | ftype_block    // block device
+  | ftype_dir      // directory
+  | ftype_char     // character device
+  | ftype_fifo     // named pipe
+}
 ```
 
 # SQLite
