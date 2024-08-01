@@ -18,6 +18,7 @@ prefixed by `0x` or `0X`, additionally imaginary numbers (decimal, hex or float)
 underscores `_` within any sequence of digits to improve readability. It's probably worth pointing out that you have to write
 `1i` to get `i`, `i` by itself is not recognised as the square root of -1 (I may change this).
 
-Plans are afoot to support trig and log functions over the above.
+Plans are afoot to support trig and log functions over the above, and there are already some built-in functions to help with complex
+number manipulation, see [Builtins](builtins).
 
 Next: [Booleans](Booleans)
