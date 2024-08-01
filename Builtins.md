@@ -105,12 +105,11 @@ and returns a `maybe(string)` of the value.
 
 # Complex Numbers
 
-A few utilities for dismantling complex numbers. Any argument number is acceptable, and non-complex numbers are treated as
-complex with a zero imaginary part.
+A few utilities for de-structuring complex numbers. Any argument number is acceptable, and non-complex numbers are treated as
+complex with a zero imaginary part. Probably should at least add a function to construct a complex number from polar co-ordinates,
+but it's not there yet.
 
 * `com_real` returns the real part of a complex number.
 * `com_imag` returns the imaginary part of a complex number. The result is still imaginary, to convert to a real number just divide by `1i`.
 * `com_mag` returns the magnitude (polar co-ordinate system) of the complex number.
 * `com_theta` returns the angle (polar co-ordinate system) of the complex number in radians.
-
-Probably should at least add a function to construct a complex number from polar co-ordinates, but it's not there yet.
