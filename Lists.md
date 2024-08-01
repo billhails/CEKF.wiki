@@ -46,4 +46,22 @@ It is a run-time error to take the head or tail of an empty list.
 > where because they combine (`<>>` is "caddr" for example) they would be useful indeed. I may remove
 > them later to re-use them elsewhere, maybe for binary tree walking.
 
+## Summary
+
+Just to be clear then, lists in F♮ are singly linked lists consisting of either null (empty) list or a pair of a value (or a pointer to a value) and a pointer to the next item on the list.
+
+For example the list `[1, 2, 3]` is stored internally as something like:
+
+```mermaid
+flowchart LR
+a(pair) --> b(pair)
+b --> c(pair)
+c --> null
+a --> one((1))
+b --> two((2))
+c --> three((3))
+```
+except that because simple numbers (excluding rationals and bigints) are scalar values the number is simply contained
+in the pair rather than being pointed at.
+
 Next: [Strings and Chars](Strings-and-Chars)
