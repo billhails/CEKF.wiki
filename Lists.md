@@ -48,7 +48,7 @@ It is a run-time error to take the head or tail of an empty list.
 
 ## Summary
 
-Just to be clear then, lists in F♮ are singly linked lists consisting of either null (empty) list or a pair of a value (or a pointer to a value) and a pointer to the next item on the list.
+Just to be clear then, lists in F♮ are singly linked lists consisting of either a null (empty) list or a pair of a value (or a pointer to a value) and a pointer to the next item on the list.
 
 For example the list `[1, 2, 3]` is stored internally as something like:
 
