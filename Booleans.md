@@ -50,7 +50,7 @@ above this is fairly straightforward for most types, but complex numbers are poi
 In order to allow them to sort the algorithm is as follows:
 
 ```
-switch(com_real(a) <=> com_real(b), com_imag(a) <=> com_imag(b)) {
+switch(com_real(a) <=> com_real(b), com_imag(a) / 1i <=> com_imag(b) / 1i) {
     (lt, lt) { lt }
     (lt, eq) { lt }
     (lt, gt) { compare_magnitudes(a, b) }
