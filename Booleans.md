@@ -50,7 +50,7 @@ above this is fairly straightforward for most types, but complex numbers are poi
 In order to allow them to sort the algorithm is as follows:
 
 ```
-switch(real_part(a) <=> real_part(b), imag_part(a) <=> imag_part(b)) {
+switch(com_real(a) <=> com_real(b), com_imag(a) <=> com_imag(b)) {
     (lt, lt) { lt }
     (lt, eq) { lt }
     (lt, gt) { compare_magnitudes(a, b) }
@@ -66,11 +66,17 @@ switch(real_part(a) <=> real_part(b), imag_part(a) <=> imag_part(b)) {
 where `compare_magnitudes` is
 
 ```
-if (mag(a) < mag(b)) { lt } else { gt }
+switch(com_real(a) + com_imag(a) / 1i <=> com_real(b) + com_imag(b) / 1i) {
+    (lt) { lt }
+    (eq) { if (com_real(a) < com_real(b)) { lt } else { gt } }
+    (gt) { gt }
+}
 ```
 
-and `mag` is just the distance from the origin on the number plane.
-
-> This might be crazy.
+> This might be crazy, but the idea is given that `a != b` if you draw the line `y = -x + c` through point `a`,
+> then everything to the right of that line is greater than `a` and everything to the
+> left is less than `a`. If point `b` is on the same line, then if `b` to the left of
+> `a` it is less than `a` else it is greater than `a`. This means that two numbers
+> will sort in the same order regardless of the order they are compared (`<=>` remains commutative).
 
 Next: [Conditionals](Conditionals)
