@@ -1,7 +1,7 @@
 ```
 true and false;
 ```
-is `false`. You receive similarly sensible results for `or`, `not` and `xor`, and comparison operators return boolean values:
+is `false`. You receive similarly sensible results for `or`, `nand`, `nor`, `not` and `xor`, and comparison operators return boolean values:
 ```
 10 < 12 and 12 < 14; // true
 ```
