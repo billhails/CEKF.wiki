@@ -77,8 +77,7 @@ Again the type of insert is polymorphic: `#t -> tree(#t) -> tree(#t)`, e.g. it d
 `#t` is, as long as it's consistent and supports the `<` operator.
 
 As a final, more complete example,
-[this gist](https://gist.github.com/billhails/a60523cfb0eac708bf90c9b65a74d21a) which
-is copied from a running test,
+[this gist](https://gist.github.com/billhails/8ef6a04a803a8f92594ddd0eab948ca3)
 shows a lambda interpreter for a very small language written in F♮ making use of typedef.
 
 ## Predefined Types
