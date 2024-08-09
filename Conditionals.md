@@ -42,4 +42,6 @@ x = if (y > 2) { y } else { z };
 ```
 Note the semicolon is required to terminate expressions.
 
+There is also a `switch` statement, discussed later as it is just syntactic sugar.
+
 Next: [Variables](Variables)
