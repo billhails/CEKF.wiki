@@ -30,6 +30,15 @@ fn lst_map {
 Note the type of `lst_map` is polymorphic: `(#a -> #b) -> lst(#a) -> lst(#b)`, it doesn't care about
 the actual types of `#a` and `#b` (see [Type Notation](Type-Notation) for a discussion of `->`).
 
+The sugared constructors are also usable here, so `map` in the `listutils.fn` library is
+
+```
+fn map {
+  (_, [])    { [] }
+  (f, h @ t) { f(h) @ map(f, t) }
+}
+```
+
 Here's another example, using typedef to create an enumeration:
 ```
 typedef colours { red | green | blue }
