@@ -3,7 +3,7 @@ Anonymous functions can be created with the `fn` keyword:
 fn (x) { x * x };
 ```
 
-Anonymous functions can be passed as variables, or immediately invoked as here:
+Functions can be passed as variables, or immediately invoked as here:
 ```
 fn (x) { x * x } (5); // 25
 ```
