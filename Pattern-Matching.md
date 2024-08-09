@@ -124,7 +124,7 @@ fn {
 
 Note that the overall order of the matches is still important and is preserved.
 
-## Case Statements
+## Switch Statements
 
 A trivial addition to the language, the construct
 ```
@@ -143,7 +143,7 @@ fn {
 }(x, y);
 ```
 by the parser before evaluation. Note that this allows the full expressiveness of composite functions
-in case statements.
+in switch statements.
 
 ## Unsafe Functions
 
