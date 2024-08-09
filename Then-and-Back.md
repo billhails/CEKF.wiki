@@ -59,6 +59,8 @@ In some sense it is like `try/throw/catch` but unlike `try/catch` the `then` can
 previous point in the process, not just below some stack-based scope. A `back` will backtrack to the most
 recently executed `then` anywhere in the code.
 
+`require`, `one_of` and others are pre-defined in the `ambutils.fn` namespace.
+
 > Under the hood this is an implementation of the construct `amb` from the classic
 > [SICP (Ch 4, S 3)](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book-Z-H-28.html#%_sec_4.3)
 
