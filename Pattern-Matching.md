@@ -64,7 +64,7 @@ more generic than that.
 Function arguments also admit the "wildcard" symbol `_`. This behaves as a constant which
 will match anything and, because it is a constant it doesn't get bound in the body of the function
 and so can be used multiple times in an argument list to signify values we aren't interested in, without
-risking a "symbol already defined" error.
+risking a conflict.
 
 For example here's an implementation of len over a list:
 ```
