@@ -7,7 +7,7 @@ is `false`. You receive similarly sensible results for `or`, `nand`, `nor`, `not
 ```
 
 Evaluation of boolean operators is short circuited appropriately so `true or something` will not
-evaluate `something`.
+evaluate `something`. The exception is `xor` which must evaluate both its arguments.
 
 ## Comparison Operators
 
