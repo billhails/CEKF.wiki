@@ -10,7 +10,13 @@ Given the above, you can create a `lst` of integers like this:
 pair(1, pair(2, pair(3, null)))
 ```
 
-In fact, the `list` type is not built in, it is defined exactly like this in a standard prelude.
+In fact, the `list` type is not built in, it is defined exactly like this in a standard prelude, specifically as:
+
+```
+typedef list(#t) { nil | cons(#t, list(#t)) }
+```
+
+`[]` and `@` being just syntactic sugar for calls to `nil` and `cons`.
 
 Much like constants, type constructors can be used in the formal arguments to composite functions, where they
 act as templates for the actual arguments.
