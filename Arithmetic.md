@@ -25,6 +25,17 @@ prefixed by `0x` or `0X`, additionally imaginary numbers (decimal, hex or float)
 underscores `_` within any sequence of digits to improve readability. It's probably worth pointing out that you have to write
 `1i` to get `i`, `i` by itself is not treated specially (I may change this).
 
+Coercion is as follows, somewhat complicated by complex numbers which can have integer, float or rational components.
+
+* `int` `<` `rational`
+* `int` `<` `float`
+* `int` `<` `complex`
+* `rational` `<` `float`
+* `rational` `<` `complex`
+* `float` `<` `complex`
+
+But to be clear as far as type-checking is concerned, there is only the single type `number`.
+
 Plans are afoot to support trig and log functions over the above, and there are already some built-in functions to help with complex
 number manipulation, see [Builtins](builtins).
 
