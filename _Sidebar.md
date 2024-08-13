@@ -16,4 +16,6 @@
 * [Here](Here)
 * [Then and Back](Then-and-Back)
 * [Namespaces](Namespaces)
+   * [List Utils](listutils)
+   * [Amb Utils](ambutils)
 * [Built-Ins](Builtins)
