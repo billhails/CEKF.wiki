@@ -1,3 +1,7 @@
+```
+1 + 1; // 2
+```
+
 Standard operators are
 
 | op   | name                           |
