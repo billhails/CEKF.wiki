@@ -6,7 +6,7 @@ is `false`. You receive similarly sensible results for `or`, `xor` and `not`, as
 10 < 12 and 12 < 14; // true
 ```
 
-Evaluation of boolean operators is short circuited appropriately so `true or something` will not
+Evaluation of the binary boolean operators is short circuited appropriately so `true or something` will not
 evaluate `something`. The exceptions are `xor` and `xnor` which must evaluate both their arguments.
 
 ## Comparison Operators
