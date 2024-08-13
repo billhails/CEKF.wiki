@@ -1,13 +1,13 @@
 Strings are lists of chars.
 
-Given we have lists, it made sense to avail ourselves of them to implement strings.
+Given we have lists, it makes sense to avail ourselves of them to implement strings.
 So for example:
 ```
 "Hello," @@ " world!"
 ```
 and
 ```
-length("hello")
+list.length("hello")
 ```
 both work, and we get those, and all the other list operations on strings for free.
 
