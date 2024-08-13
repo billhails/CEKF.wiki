@@ -34,7 +34,7 @@ Some effort has been made to allow all data to be sortable:
 
 Other than the true boolean comparison operators, there's also a "spaceship" binary comparison
 operator `<=>`, borrowed from Perl, which returns one of three values: `lt`, `eq` or `gt`.
-This is obviously more efficient in certain circumstances, especially when comparing
+This is obviously more efficient, especially when comparing
 deeply nested structures, and works well with a `switch` statement:
 
 ```
