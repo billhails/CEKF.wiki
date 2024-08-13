@@ -1,10 +1,13 @@
 Standard infix operators are
-* `+` addition
-* `-` subtraction and unary negation
-* `*` multiplication
-* `/` division
-* `%` modulus
-* `**` exponentiation
+
+| op   | name                           |
+|------|--------------------------------|
+| `+`  | addition                       |
+| `-`  | subtraction and unary negation |
+| `*`  | multiplication                 |
+| `/`  | division                       |
+| `%`  | modulus                        |
+| `**` | exponentiation                 |
 
 F♮ supports the following numeric types:
 
