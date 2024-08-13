@@ -123,7 +123,7 @@ over this list with a function like:
 ```
 fn len_or_val {
     (left(v)) { v }
-    (right(v)) { length(v) }
+    (right(v)) { list.length(v) }
 }
 ```
 Which is of type `either(int, list(#a)) -> int`.
