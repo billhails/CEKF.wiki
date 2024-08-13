@@ -79,7 +79,7 @@ A picture should help:
 
 > This might be crazy, but the idea is given that `a != b` if you draw the line `y = -x + c` through point `a`,
 > then everything to the right of that line is considered greater than `a` and everything to the
-> left is considered less than `a`. If point `b` is on the same line, then if `b` to the left of
+> left is considered less than `a`. If point `b` is on the same line, then if `b` is to the left of
 > `a` it is less than `a` else it is greater than `a`. This means that two numbers
 > will sort in the same order regardless of the order they are compared (`<=>` remains commutative).
 
