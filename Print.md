@@ -5,6 +5,8 @@ The `print()` command will print a value.
 Typedefs will print showing their constructors, so `true` and `false` will display as `true` and `false` etc.
 *provided* that the `print()` command is in the scope of the `typedef`. Outside of that scope it will print a
 generic vector representation of the structure without type information (there is no run-time type information).
+For the same reason, `print` won't be able to infer the type of an argument within a polymorphic function, and
+will fall back to a generic representation.
 
 ## User-defined Print Functions
 
