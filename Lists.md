@@ -47,9 +47,9 @@ It is a run-time error to take the head or tail of an empty list.
 > Again the names `car` and `cdr` are lifted directly from Lisp, They have an honourable history though
 > their etymology is a bit bizarre. Anyway I'm sticking with them but you can call them `head` and `tail` if you prefer.
 
-> Given that lists are typed, these "head" and "tail" operations are much less useful than they would be in a lisp
+> Given that lists are typed, these `car` and `cdr` operations are much less useful than they would be in a lisp
 > where because they combine (`<>>` is "caddr" for example) they would be useful indeed. I may remove
-> them later to re-use them elsewhere, maybe for binary tree walking.
+> them later to re-use them elsewhere, maybe for binary tree walking if I introduce a standard tree type.
 
 ## Summary
 
