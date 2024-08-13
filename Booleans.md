@@ -1,13 +1,13 @@
 ```
 true and false;
 ```
-is `false`. You receive similarly sensible results for `or`, `nand`, `nor`, `not` and `xor`, and comparison operators return boolean values:
+is `false`. You receive similarly sensible results for `or`, `nand`, `nor`, `not`, `xor` and `xnor`, and comparison operators return boolean values:
 ```
 10 < 12 and 12 < 14; // true
 ```
 
 Evaluation of boolean operators is short circuited appropriately so `true or something` will not
-evaluate `something`. The exception is `xor` which must evaluate both its arguments.
+evaluate `something`. The exceptions are `xor` and `xnor` which must evaluate both their arguments.
 
 ## Comparison Operators
 
