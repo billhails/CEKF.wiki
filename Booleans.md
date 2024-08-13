@@ -73,6 +73,8 @@ switch(com_real(a) + com_imag(a) / 1i <=> com_real(b) + com_imag(b) / 1i) {
 }
 ```
 
+![complex comparison](https://raw.githubusercontent.com/billhails/CEKF/main/docs/ComplexComparison.png)
+
 > This might be crazy, but the idea is given that `a != b` if you draw the line `y = -x + c` through point `a`,
 > then everything to the right of that line is considered greater than `a` and everything to the
 > left is considered less than `a`. If point `b` is on the same line, then if `b` to the left of
