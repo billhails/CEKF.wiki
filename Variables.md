@@ -1,7 +1,11 @@
-Variables are immutable. They can be created by assigning a value, but it is illegal to redefine a variable in the same scope:
+Variables are immutable. They can be created by assigning a value, but assigning a value to a variable in the same scope
+merely creates a shadowing variable and the previous variable is hidden:
 ```
-x = 12; // ok
-x = 14; // error
+let
+    x = 12; // ok
+    x = "hello"; // ok
+in
+    print(x); // "hello"
 ```
 but
 ```
