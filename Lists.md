@@ -5,11 +5,11 @@ A list is written between `[` and `]` with commas as separators. For example:
 [5 + 5, 12]; // [10, 12]
 ```
 
-The empty list is written `[]` and pronounced "null".
+The empty list is written `[]` and pronounced "nil".
 
 There are a few list operators, namely:
 
-#### `@` (pair)
+#### `@` (cons)
 Creates a new list by prepending its lhs to its rhs (which must be a list of the same type):
 ```
 12 @ [13, 14];
@@ -20,6 +20,8 @@ true @ [13, 14]
 ```
 is a type error: `bool != int`. See [Typedef](Typedef) for ways to create lists of mixed type.
 
+> The name `cons` comes from Lisp where it stands for "construct". You can call it `pair` if you like.
+
 #### `@@` (append)
 Creates a new list by making a copy of the lhs with the rhs appended:
 ```
@@ -28,19 +30,22 @@ Creates a new list by making a copy of the lhs with the rhs appended:
 
 `@` and `@@` are both right-associative.
 
-#### prefix `<` (head)
+#### prefix `<` (car)
 Returns the first element of the list:
 ```
 <[1, 2, 3]; // 1
 ```
 
-#### prefix `>` (tail)
+#### prefix `>` (cdr)
 Returns all but the first element of the list:
 ```
 >[1, 2, 3]; // [2, 3]
 ```
 
 It is a run-time error to take the head or tail of an empty list.
+
+> Again the names `car` and `cdr` are lifted directly from Lisp, They have an honourable history though
+> their etymology is a bit bizarre. Anyway I'm sticking with them but you can call them `head` and `tail` if you prefer.
 
 > Given that lists are typed, these "head" and "tail" operations are much less useful than they would be in a lisp
 > where because they combine (`<>>` is "caddr" for example) they would be useful indeed. I may remove
