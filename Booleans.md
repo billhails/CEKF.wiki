@@ -81,6 +81,7 @@ A picture should help:
 > then everything to the right of that line is considered greater than `a` and everything to the
 > left is considered less than `a`. If point `b` is on the same line, then if `b` is to the left of
 > `a` it is less than `a` else it is greater than `a`. This means that two numbers
-> will sort in the same order regardless of the order they are compared (`<=>` remains commutative).
+> will sort in the same order regardless of the order they are compared (`<=>` remains commutative),
+> though the left/right choice in the second condition where a and b are on the same line is arbitrary.
 
 Next: [Conditionals](Conditionals)
