@@ -27,7 +27,7 @@ prints as `"Hi"`.
 ## Unicode
 
 The language has basic Unicode support. Unicode characters outside of the ASCII range can be used in variable names
-and in literal strings and characters. The only supported encoding however is UTF-8. Unicode escape sequences
+and in literal strings and characters. The only supported encoding for input and output is UTF-8. Unicode escape sequences
 of the form `\uxxx;` (where `xxx` is one or more hexadecimal digits) can also be used in strings and characters.
 
 Here's a small example from the tests.
