@@ -18,8 +18,8 @@ before calling the built-in.
 
 # Character to Unicode Conversion
 
-The built-in `ord(char)` returns the numeric unicode code point for the character, and conversely
-`chr(number)` returns the character at that unicode point.
+The built-in `ord(char)` returns the integer Unicode code point for the `char`, and conversely
+`chr(number)` returns the `char` at that Unicode point.
 
 # I/O
 
