@@ -2,14 +2,14 @@ Namespaces are separate files that can be accessed by using the `link` statement
 
 ```
 let
-    link "maybe.fn" as maybe;
+    link "listutils.fn" as list;
 in
-    print(maybe.some("fun"))
+    print(list.sort("cba"))
 ```
 
-prints `some("fun")`
+prints `"abc"`
 
-The `as` part is *not* optional, in this example it defines the symbol `maybe` to be the namespace populated with the
+The `as` part is *not* optional, in this example it defines the symbol `list` to be the namespace populated with the
 contents of the nominated file. The functions, types and type constructors defined in that file become available
 by prepending them with the namespace and a dot.
 
