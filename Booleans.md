@@ -73,6 +73,8 @@ switch(com_real(a) + com_imag(a) / 1i <=> com_real(b) + com_imag(b) / 1i) {
 }
 ```
 
+A picture should help:
+
 ![complex comparison](https://raw.githubusercontent.com/billhails/CEKF/main/docs/ComplexComparison.png)
 
 > This might be crazy, but the idea is given that `a != b` if you draw the line `y = -x + c` through point `a`,
