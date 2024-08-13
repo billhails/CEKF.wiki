@@ -27,12 +27,12 @@ underscores `_` within any sequence of digits to improve readability. It's proba
 
 Coercion is as follows, somewhat complicated by complex numbers which can have integer, float or rational components.
 
-* `int` `<` `rational`
-* `int` `<` `float`
-* `int` `<` `complex`
-* `rational` `<` `float`
-* `rational` `<` `complex`
-* `float` `<` `complex`
+* `int` $\sqsubset$ `rational`
+* `int` $\sqsubset$ `float`
+* `int` $\sqsubset$ `complex`
+* `rational` $\sqsubset$ `float`
+* `rational` $\sqsubset$ `complex`
+* `float` $\sqsubset$ `complex`
 
 But to be clear as far as type-checking is concerned, there is only the single type `number`.
 
