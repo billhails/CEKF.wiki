@@ -1,4 +1,4 @@
-Standard infix operators are
+Standard operators are
 
 | op   | name                           |
 |------|--------------------------------|
