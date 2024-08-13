@@ -105,8 +105,8 @@ and returns a `maybe(string)` of the value.
 
 # Complex Numbers
 
-A few utilities for de-structuring complex numbers. Any argument number is acceptable, and non-complex numbers are treated as
-complex with a zero imaginary part. Probably should at least add a function to construct a complex number from polar co-ordinates,
+A few utilities for de-structuring complex numbers. Any argument number is acceptable, non-complex numbers are treated as
+complex with a zero imaginary part. Probably I should at least add a function to construct a complex number from polar co-ordinates,
 but it's not there yet.
 
 * `com_real` returns the real part of a complex number.
