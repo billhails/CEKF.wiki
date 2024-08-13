@@ -1,4 +1,4 @@
-Standard operators are
+Standard infix operators are
 * `+` addition
 * `-` subtraction and unary negation
 * `*` multiplication
