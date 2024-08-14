@@ -14,7 +14,8 @@ Mostly this is implemented by F Natural in the standard preamble but there is a
 core built-in that either sets a flag for later (if `--assertions-accumulate`) or
 directly exits with a non-zero exit status. Support in the parser recognises the
 function `assert(condition)` and provides it with filename and line number to report
-before calling the built-in.
+before calling the built-in, and support in the main run-time will exit with a non-zero
+status when the program has finished if `--assertions-accumulate` and the aforementioned flag was set.
 
 # Character to Unicode Conversion
 
