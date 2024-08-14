@@ -23,7 +23,7 @@ separate clauses within the composite function, like a case statement.
   * When the formal argument is a symbol like `f`, it is bound to its actual argument in the normal way.
   * When the formal argument is a structure containing components, for example `h @ t`, the actual argument must
     match the structure of the formal argument and the same matching rules are applied recursively to each component.
-  * When the formal argument is a structure without components, it behaves like a constant.
+  * When the formal argument is a structure without components, for example `[]`, it behaves like a constant.
   * When the formal argument is a tuple, it behaves much like a structure.
 
 
