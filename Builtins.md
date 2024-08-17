@@ -95,8 +95,8 @@ typedef basic_type { basic_null | basic_number(number) | basic_string(string) | 
 
 # Command-line Arguments
 
-The `args(n)` function returns the nth command-line argument passed to the executable after the file being executed. So the script
-only has access to arguments after that point on the command line. The first such arg is index 0. The result is a `maybe(string)`
+The `argv(n)` function returns the nth command-line argument passed to the executable after the file being executed. So the script
+only has access to arguments after that point on the command line. The first such argument is index 0. The result is a `maybe(string)`
 which is `nothing` if the index is out of range.
 
 # Getenv
