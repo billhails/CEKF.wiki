@@ -19,3 +19,4 @@
    * [List Utils](listutils)
    * [Amb Utils](ambutils)
 * [Built-Ins](Builtins)
+* [Operators](operators)
