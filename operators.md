@@ -1,7 +1,7 @@
 Having replaced the static Bison/Flex parser with a hand-written Pratt parser, you can now define your own operators within the
 language.
 
-Here's a couple of examples that I've already added to the preamble:
+Here's an example I've already added to the preamble:
 
 ```
 fn factorial (n) {
