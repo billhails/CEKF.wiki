@@ -114,3 +114,5 @@ but it's not there yet.
 * `com_imag` returns the imaginary part of a complex number. The result is still imaginary, to convert to a real number divide by `1i`.
 * `com_mag` returns the magnitude (polar co-ordinate system) of the complex number.
 * `com_theta` returns the angle (polar co-ordinate system) of the complex number in radians.
+
+Next: [Operators](operators)
