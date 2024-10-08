@@ -1,2 +1,2 @@
-CEKF(s) a.k.a. F Natural
+CEKF(s) a.k.a. F Natural a.k.a F♮
 ![logo](https://raw.githubusercontent.com/billhails/CEKF/main/docs/CEKF2.png)
