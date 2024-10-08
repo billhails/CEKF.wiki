@@ -75,7 +75,12 @@ that works as a function can be used, specifically type constructors and anonymo
 might be better off naming them and calling them by name). If I get macros working then they should work
 here too.
 
-A couple of caveats:
+A few caveats:
 1. You can't redefine an existing operator with the same fixity.
 2. Because of the way parsing works you can't declare the same operator as both infix and
    postfix (the other two combinations, prefix-infix and prefix-postfix are fine).
+3. If you define an operator with the same name as an existing function it will mask the
+   function.
+4. Operators are not currently lexically scoped, this is more of a bug than a feature and
+   will be fixed in a later iteration. They will also propagate into linked files which
+   again is really a bug I need to fix.
