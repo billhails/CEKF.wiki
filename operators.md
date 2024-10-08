@@ -74,3 +74,8 @@ The semantics are also pretty self-evident, for example `a @ b` gets transformed
 that works as a function can be used, specifically type constructors and anonymous functions (though you
 might be better off naming them and calling them by name). If I get macros working then they should work
 here too.
+
+A couple of caveats:
+1. You can't redefine an existing operator with the same fixity.
+2. Because of the way parsing works you can't declare the same operator as both infix and
+   postfix (the other two combinations, prefix-infix and prefix-postfix are fine).
