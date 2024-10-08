@@ -67,7 +67,7 @@ prefix 55 ">" cdr;
 ```
 
 The syntax is pretty self explanatory I think, the number is precedence and I'll need to document
-the precedence of the core operators when they settle down but for now you can look in `src/pratt_parser.c`.
+the precedence of the core operators when they settle down but for now you can look in [`src/pratt_parser.c`](../../src/pratt_parser.c).
 The quoted operator can be anything that doesn't include whitespace, for example I plan to move
 `and`, `or` etc. into the preamble once I have macros working.
 
