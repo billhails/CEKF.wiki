@@ -20,9 +20,7 @@ postfix 120 "!" factorial;
 and an example:
 
 ```
-19:46 $ cat fn/fact2.fn 
-print 1000!
-19:46 $ ./cekf fn/fact2.fn 
+19:46 $ ./cekf --exec='print 1000!'
 40238726007709377354370243392300398571937486421071463254379991042993851239862902
 05920442084869694048004799886101971960586316668729948085589013238296699445909974
 24504087073759918823627727188732519779505950995276120874975462497043601418278094
@@ -69,7 +67,10 @@ prefix 55 ">" cdr;
 ```
 
 The syntax is pretty self explanatory I think, the number is precedence and I'll need to document
-the internal precedences when they settle down.
+the precedence of the core operators when they settle down but for now you can look in `src/pratt_parser.c`.
 
-The semantics is also pretty self-evident, for example `a @ b` gets transformed to `cons(a, b)` so the
-`cons` in the infix declaration is just an expression that gets applied to its arguments.
+The semantics are also pretty self-evident, for example `a @ b` gets transformed to `cons(a, b)` so the
+`cons` in the infix declaration is just an expression that gets applied to its (two) arguments. Anything
+that works as a function can be used, specifically type constructors and anonymous functions (though you
+might be better off naming them and calling them by name). If I get macros working then they should work
+here too.
