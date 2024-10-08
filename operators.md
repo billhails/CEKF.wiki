@@ -83,7 +83,7 @@ A few caveats:
 2. Because of the way parsing works you can't declare the same operator as both infix and
    postfix (the other two combinations, prefix-infix and prefix-postfix are fine).
 3. If you define an operator with the same name as an existing function it will mask the
-   function.
+   function (but can still be used as an operator).
 4. Operators are not currently lexically scoped, this is more of a bug than a feature and
    will be fixed in a later iteration. They will also propagate into linked files which
    again is really a bug I need to fix.
