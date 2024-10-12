@@ -20,3 +20,4 @@
    * [Amb Utils](ambutils)
 * [Built-Ins](Builtins)
 * [Operators](operators)
+* [Macros](macros)
