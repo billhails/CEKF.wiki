@@ -87,3 +87,5 @@ A few caveats:
 4. Operators are not currently lexically scoped, this is more of a bug than a feature and
    will be fixed in a later iteration. They will also propagate into linked files which
    again is really a bug I need to fix.
+
+Next: [Macros](macros)
