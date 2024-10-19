@@ -73,9 +73,7 @@ The quoted operator can be anything that doesn't include whitespace and doesn't 
 
 The semantics are also pretty self-evident, for example `a @ b` gets transformed to `cons(a, b)` so the
 `cons` in the infix declaration is just an expression that gets applied to its (two) arguments. Anything
-that works as a function can be used, specifically type constructors and anonymous functions (though you
-might be better off naming them and calling them by name). If I get macros working then they should work
-here too.
+that works in the place of a function can be used, specifically type constructors, macros and anonymous functions.
 
 A few caveats:
 1. You can't redefine an existing operator with the same fixity.
@@ -83,8 +81,5 @@ A few caveats:
    postfix (the other two combinations, prefix-infix and prefix-postfix are fine).
 3. If you define an operator with the same name as an existing function it will mask the
    function (but can still be used as an operator).
-4. Operators are not currently lexically scoped, this is more of a bug than a feature and
-   will be fixed in a later iteration. They will also propagate into linked files which
-   again is really a bug I need to fix.
 
 Next: [Macros](macros)
