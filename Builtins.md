@@ -115,4 +115,27 @@ but it's not there yet.
 * `com_mag` returns the magnitude (polar co-ordinate system) of the complex number.
 * `com_theta` returns the angle (polar co-ordinate system) of the complex number in radians.
 
+# Unicode_category
+
+A function that returns the Unicode general category for any Unicode character. The set of categories is defined
+in the preamble as
+
+```
+typedef unicode_general_category_type {
+    GC_Ll | GC_Lm | GC_Lo | GC_Lt | GC_Lu |
+    GC_Mc | GC_Me | GC_Mn |
+    GC_Nd | GC_Nl | GC_No |
+    GC_Pc | GC_Pd | GC_Pe | GC_Pf | GC_Pi | GC_Po | GC_Ps |
+    GC_Sc | GC_Sk | GC_Sm | GC_So |
+    GC_Zl | GC_Zp | GC_Zs |
+    GC_Cc | GC_Cf | GC_Co | GC_Cs | GC_Cn 
+}
+```
+
+The builtin has a type signature of `char -> unicode_general_category_type`. You can read a description of the categories
+[here](https://en.wikipedia.org/wiki/Unicode_character_property#General_Category).
+
+Under the hood this is done with a huge lookup table of byte codes. I can only really justify having this table if it's
+also used by the parser, but I haven't done that yet, the builtin was just to try it out.
+ 
 Next: [Operators](operators)
