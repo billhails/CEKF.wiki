@@ -132,7 +132,7 @@ typedef unicode_general_category_type {
 }
 ```
 
-The builtin has a type signature of `char -> unicode_general_category_type`. You can read a description of the categories
+The builtin `unicode_category` has a type signature of `char -> unicode_general_category_type`. You can read a description of the categories
 [here](https://en.wikipedia.org/wiki/Unicode_character_property#General_Category).
 
 Under the hood this is done with a huge lookup table of byte codes. I can only really justify having this table if it's
