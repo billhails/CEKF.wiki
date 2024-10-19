@@ -69,8 +69,7 @@ prefix 55 ">" cdr;
 The syntax is pretty self explanatory I think, the number is precedence and I'll need to document
 the precedence of the core operators when they settle down but for now you can look in
 [`src/pratt_parser.c`](https://github.com/billhails/CEKF/blob/main/src/pratt_parser.c).
-The quoted operator can be anything that doesn't include whitespace, for example I plan to move
-`and`, `or` etc. into the preamble once I have macros working.
+The quoted operator can be anything that doesn't include whitespace and doesn't start with a digit.
 
 The semantics are also pretty self-evident, for example `a @ b` gets transformed to `cons(a, b)` so the
 `cons` in the infix declaration is just an expression that gets applied to its (two) arguments. Anything
