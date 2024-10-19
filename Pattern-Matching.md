@@ -58,7 +58,8 @@ in
 The original functional algorithm for quicksort was pilfered from
 [here](https://www.objc.io/blog/2014/10/20/functional-snippet-3-functional-quicksort/). I believe
 that is written in swift, and it's nice that our implementation is more succinct, readable and importantly
-more generic than that.
+more generic than that, though it's not very efficient because of all those append operations, look in `listutils.fn`
+for a much more efficient but less concise implementation.
 
 ## Wildcard
 
