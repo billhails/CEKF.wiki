@@ -11,7 +11,7 @@ infix left 30 "and" and;
 Ans similar for the other logical operators. The expression `true and false` will first get
 re-written by the operator parser to `and(true, false)`, then the macro expansion during
 lambda conversion rewrites that to `if (true) { false } else { false }`. Note this preserves
-the short circuiting of the `and` in this example. e.g.
+the short circuiting of the `and`,  e.g.
 
 ```
 let
