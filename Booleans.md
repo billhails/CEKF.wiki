@@ -12,7 +12,7 @@ evaluate `something`. The exceptions are `xor` and `xnor` which must evaluate bo
 ## Comparison Operators
 
 The standard comparison operators are available. They require that the types of their arguments agree,
-and in F♮ all types can be compared (sometimes somewhat arbitrarily, for example `false < true`.) The operators are:
+and in F♮ any two data with the same type can be compared (sometimes somewhat arbitrarily, for example `false < true`.) The operators are:
 
 | op   | name                     |
 |------|--------------------------|
