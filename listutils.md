@@ -37,3 +37,5 @@ At the time of writing it includes the following functions.
 | `dedup(lst)` | `list(#a) -> list(#a)` | returns the unique elements of the argument list. |
 | `sortBy(fn, lst)` | `(#a -> #a -> cmp) -> list(#a) -> list(#a)` | Takes a comparison function and uses it to sort the list. |
 | `sort(lst)` | `list(#a) -> list(#a)` | Sorts the list using the standard `<=>` operator. |
+
+Next: [Anb Utils](ambutils).
