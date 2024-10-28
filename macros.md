@@ -1,7 +1,7 @@
 There is now some very basic macro-like support implemented in the lambda conversion step
-(where we go from the abstract syntax tree to al lambda representation). It isn't a true
-macro facility, in fact what I'm calling "macros" are really just lazy functions,
-but still has some usefulness. For example in the preamble we now have:
+(where we go from the abstract syntax tree to a lambda representation). It isn't a true
+macro facility, in fact what I'm calling "macros" are really just lazy functions.
+For example in the preamble we now have:
 
 ```
 macro AND(a, b) { if (a) { b } else { false } }
@@ -30,7 +30,7 @@ macro, then if it is encountered later, each of it's arguments
 is wrapped in a thunk before passing them to the function.
 Likewise within the function, any reference to a formal argument
 is replaced with a call to that argument. To return to the `AND`
-example above,
+example from above
 
 ```
 macro AND(a, b) { if (a) { b } else { false } }
@@ -42,7 +42,7 @@ is rewritten to
 fn AND(a, b) { if (a()) { b() } else { false } }
 ```
 
-and likewise `AND(a(), b())` becomes `AND(fn () {a()}, fn () {b()})` which a subsequent
+and likewise any call to `AND(a(), b())` becomes `AND(fn () {a()}, fn () {b()})` which a subsequent
 generic optimization step will transform to `AND(a, b)`, because `fn () { a () }` can be
 reduced to just `a`. In summary
 
