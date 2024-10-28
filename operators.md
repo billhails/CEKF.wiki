@@ -81,6 +81,9 @@ A few caveats:
 2. Because of the way parsing works you can't declare the same operator as both infix and
    postfix (the other two combinations, prefix-infix and prefix-postfix are fine).
 3. If you define an operator with the same name as an existing function it will mask the
-   function (but can still be used as an operator).
+   function (but can still be used as an operator).#
+4. Because operator rewriting is a purely textual replacement at the point of use, the
+   replacement will pick up whatever definition is current when the operator is invoked.
+   This is more of a bug than a feature to be honest, and I'd very much like to fix it.
 
 Next: [Macros](macros)
