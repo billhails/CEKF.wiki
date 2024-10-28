@@ -25,7 +25,7 @@ a called
 c called
 ```
 
-How this work is, the macro is parsed and converted to a function and a note made that it is a
+How this works is, the macro is parsed and converted to a function and a note made that it is a
 macro, then if it is encountered later, each of it's arguments
 is wrapped in a thunk before passing them to the function.
 Likewise within the function, any reference to a formal argument
