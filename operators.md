@@ -1,7 +1,4 @@
-Having replaced the static Bison/Flex parser with a hand-written Pratt parser,
-you can now define your own prefix, infix and postfix operators within the
-language.
-
+You can define your own prefix, infix and postfix operators.
 Here's an example I've already added to the preamble:
 
 ```
