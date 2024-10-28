@@ -42,4 +42,12 @@ is rewritten to
 fn AND(a, b) { if (a()) { b() } else { false } }
 ```
 
-and likewise `AND(a(), b())` becomes `AND(fn () {a()}, fn () {b()})`.
+and likewise `AND(a(), b())` becomes `AND(fn () {a()}, fn () {b()})` which a subsequent
+generic optimization step will transform to `AND(a, b)`, because `fn () { a () }` can be
+reduced to just `a`. In summary
+
+```
+AND(a(), b()) => if (a()) { b() } else { false }
+```
+
+Which is just what is required.
