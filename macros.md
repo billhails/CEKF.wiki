@@ -8,7 +8,7 @@ macro AND(a, b) { if (a) { b } else { false } }
 
 infix left 30 "and" AND;
 ```
-Ans similar for the other logical operators. Note this preserves
+And similarly for the other logical operators. Note this preserves
 the short circuiting of the `and`,  e.g.
 
 ```
@@ -25,11 +25,12 @@ a called
 c called
 ```
 
-How this works is, the macro is parsed and converted to a function and a note made that it is a
-macro, then if it is encountered later, each of it's arguments
+How this works is, the macro is parsed and converted to a function
+and a note made in the compile-time environment that it is a
+macro. Then if it is invoked later, each of it's arguments
 is wrapped in a thunk before passing them to the function.
-Likewise within the function, any reference to a formal argument
-is replaced with a call to that argument. To return to the `AND`
+Likewise within the macro body, any reference to a formal argument
+`a` is replaced with a call to that argument `a()`. To return to the `AND`
 example from above
 
 ```
