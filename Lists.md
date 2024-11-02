@@ -67,6 +67,6 @@ b --> two((2))
 c --> three((3))
 ```
 except that because simple numbers (excluding rationals and bigints) are scalar values they are inlined
-in the pair rather than being pointed at.
+in the pair rather than being pointed at. The same applies to chars.
 
 Next: [Strings and Chars](Strings-and-Chars)
