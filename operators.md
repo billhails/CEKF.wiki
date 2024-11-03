@@ -22,6 +22,8 @@ $ ./cekf --exec='print 100!'
 93326215443944152681699238856266700490715968264381621468592963895217599993229915608941463976156518286253697920827223758251185210916864000000000000000000000000
 ```
 
+because every language should have a postfix factorial operator!
+
 I've also removed special treatment for `@`, `@@`, prefix `<` and prefix `>` from the parser and put them
 in the preamble as
 
