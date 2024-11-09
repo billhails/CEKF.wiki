@@ -39,7 +39,8 @@ There are a number of I/O facilities implemented as built-ins, namely:
 * `gets()` reads the next line from stdin up to `EOF` or `'\n'` and returns it, discarding any newline.
 * `fgets(file)` same as `gets` but for the argument file.
 * `open(string, io_mode)` attempts to open the file in the given mode. Returns a `try(string, opaque file handle)` where the string is the error if any, see below for `io_mode` and `try`.
-* `close(file)` closes the file if open. It is a no-op if the file is already closed. Returns `true`.
+* `openmem()` opens an in-memory buffer (using `open_memstream (3)`) and returns a `try(string opaque file handle)`. The result should always be a `success`. All the normal file write operations can be performed on the file handle and will append to the buffer. Any `fgets` on the file handle will always return the entire buffer up to that point. See below for `try`.
+* `close(file)` closes the file if open. It is a no-op if the file is already closed. This operation also works on the file handles returned by `openmem`. Returns `true`.
 * `opendir(path)` attempts to open the argument directory name for reading. returns a `try` of a string error message or an opaque directory handle.
 * `readdir(dir)` attempts to read the next entry from the open directory handle, returns a `maybe(string)` of the file name.
 * `closedir(dir)` closes the directory handle. It is a no-op if the handle is already closed. Returns `true`.
