@@ -18,6 +18,7 @@
 * [Namespaces](Namespaces)
    * [List Utils](listutils)
    * [Amb Utils](ambutils)
+   * [IO Utils](ioutils)
 * [Built-Ins](Builtins)
 * [User-Defined Operators](operators)
 * [Macros](macros)
