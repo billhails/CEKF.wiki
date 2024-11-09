@@ -46,7 +46,12 @@ There are a number of I/O facilities implemented as built-ins, namely:
 * `closedir(dir)` closes the directory handle. It is a no-op if the handle is already closed. Returns `true`.
 * `ftype(path)` returns a try of a string error message and a `ftype_type`
 
-to support the i/o built-ins there are a few new types, one is a generic `opaque` type
+Garbage collection will close any open file handles that are un-referenced, but you should still be careful
+to close at least write handles, which will flush the data to disk, as there is no guarantee that there will
+be a garbage collection before the program exits. For that reason the `ioutils.fn` namespace provides some
+monad-style utilities that can open and close file handles for you.
+
+To support the i/o built-ins there are a few new types, one is a generic `opaque` type
 implemented in core that can be sub-typed. That is
 used to describe file and directory handles (as well as database and statement handles for the sqlite extension).
 Another is a `try` type which is like `maybe` but treats failure as more of an error. It is defined in the preamble as:
