@@ -8,4 +8,4 @@ The namespace `fn/ambutils.fn` contains a few utilities for working with `then` 
 | `integers_from(n)` | Generates all integers, starting from `n`. Never backtracks. |
 | `integers_between(lower, upper)` | Generates all integers between `lower` and `upper` inclusive, backtracks when exhausted. |
 
-Next: [Built-Ins](Builtins)
+Next: [IO Utils](ioutils)
