@@ -30,6 +30,7 @@ in the preamble as
 ```
 infix right 90 "@" cons;
 infix right 80 "@@" append;
+infix none 50 "<=>" COMPARISON;
 prefix 55 "<" car;
 prefix 55 ">" cdr;
 ```
