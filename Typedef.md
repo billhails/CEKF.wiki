@@ -202,4 +202,9 @@ Really the aliasing system was only defined to support that single use-case, you
 can't currently even access aliases defined in another namespace.
 I may extend it later to allow that, and to take arguments.
 
+## Typeof
+
+Alongside `typedef` there is a `typeof` operator that takes an expression and returns a string representation of its type.
+This is primarily used for internal testing but is also useful when debugging F♮ programs.
+
 Next: [Print](Print)
