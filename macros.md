@@ -52,3 +52,16 @@ AND(a(), b()) => if (a()) { b() } else { false }
 ```
 
 Which is just what is required.
+
+## Thunking and Forcing
+
+As part of the macro work, we've finally added a true thunk type to the type system, so a function
+of no arguments like `fn () { 10 }` no longer has the incorrect type `number` but instead has the
+type `#() -> number` (thunk of number). Macros like `AND` above gain correct types, so `AND` is
+`(#() -> bool) -> (#() -> bool) -> bool`.
+
+While macros automatically have their arguments thunked and then forced (applied) at the point of use,
+other functions can benefit from having lazy arguments. For that reason there are a couple of new
+operators defined in the preamble: prefix `&` wraps its argument in a thunk, and prefix `*` forces a
+thunk. There is no real value to these operators other than being slightly easier to type than the equivalent
+`fn () { x }` and `x()`.
