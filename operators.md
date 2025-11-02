@@ -45,14 +45,14 @@ The semantics are also pretty self-evident, for example `a @ b` gets transformed
 `cons` in the infix declaration is just an expression that gets applied to its (two) arguments. Anything
 that works in the place of a function can be used, specifically type constructors, macros and anonymous functions.
 
+An implementation note, at he point an operator is defined in the source, a unique macro is generated containing the
+implementation of the operator, and the operator is bound to that, so operators are "hygienic".
+
 A few caveats:
 1. You can't redefine an existing operator with the same fixity.
 2. Because of the way parsing works you can't declare the same operator as both infix and
    postfix (the other two combinations, prefix-infix and prefix-postfix are fine).
 3. If you define an operator with the same name as an existing function it will mask the
    function (but can still be used as an operator).
-4. Because operator rewriting is a purely textual replacement at the point of use, the
-   replacement will pick up whatever definition is current when the operator is invoked.
-   This is more of a bug than a feature to be honest, and I'd very much like to fix it.
 
 Next: [Macros](macros)
