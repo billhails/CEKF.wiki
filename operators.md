@@ -45,7 +45,7 @@ The semantics are also pretty self-evident, for example `a @ b` gets transformed
 `cons` in the infix declaration is just an expression that gets applied to its (two) arguments. Anything
 that works in the place of a function can be used, specifically type constructors, macros and anonymous functions.
 
-An implementation note, at the point an operator is defined in the source, a unique macro is generated containing the
+**Implementation Note** at the point an operator is defined in the source, a unique macro is generated containing the
 implementation of the operator, and the operator is bound to that, so operators are "hygienic".
 
 A few caveats:
