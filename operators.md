@@ -45,8 +45,89 @@ The semantics are also pretty self-evident, for example `a @ b` gets transformed
 `cons` in the infix declaration is just an expression that gets applied to its (two) arguments. Anything
 that works in the place of a function can be used, specifically type constructors, macros and anonymous functions.
 
-**Implementation Note** at the point an operator is defined in the source, a unique macro is generated containing the
-implementation of the operator, and the operator is bound to that, so operators are "hygienic".
+## Exporting and importing operators
+
+Operators live in lexical scope like other definitions. You can export operators from a namespace and import them elsewhere.
+
+Export all operators defined in a namespace:
+
+```
+namespace
+
+fn negate(x) { 0 - x }
+prefix 13 "~" negate;
+
+fn plus(a, b) { a + b }
+infix left 100 "plus" plus;
+
+fn squared(x) { x * x }
+postfix 120 "squared" squared;
+
+export operators;
+```
+
+Selective export by fixity:
+
+```
+export prefix "~";
+export infix "plus";
+```
+
+Import in another file:
+
+```
+let
+    link "lib.fn" as ops;
+    import ops operators;             // or import ops prefix "~"; etc.
+in
+    assert(~5 == -5);
+    assert(2 plus 3 == 5);
+```
+
+Conflicts are reported clearly (with file/line):
+
+- `import redefines infix operator plus`
+- `import defines infix operator plus over existing postfix operator`
+- `namespace ops did not export postfix 'squared'`
+
+## Scoping and shadowing
+
+Imported operators are visible in their scope. Inner scopes can shadow them with local definitions; when the inner scope ends, the original import is visible again.
+
+```
+let
+    link "lib.fn" as ops;
+    import ops infix "plus";
+in
+    assert(2 plus 3 == 5);
+    {
+        let
+            fn times(a, b) { a * b };
+            infix left 100 "plus" times;   // shadow
+        in
+            assert(2 plus 3 == 6);
+    }
+    assert(2 plus 3 == 5);
+```
+
+## Hygiene
+
+At the point an operator is defined (or imported), the compiler generates a hygienic wrapper and binds the operator to it. Calls to the operator go through this wrapper, capturing the implementation at the definition site and preventing accidental capture by local bindings in importing scopes.
+
+```
+let
+    link "lib.fn" as ops;
+    import ops prefix "~";
+    import ops infix "plus";
+
+    // Local function with same name as library's prefix callee (negate)
+    fn negate(x) { 999 };
+in
+    assert(2 plus 3 == 5);   // imported infix plus
+    assert(~5 == -5);        // calls library negate, not the local one
+```
+
+Note: once an operator symbol like `plus` is imported as an operator, it lexes as an operator token in that scope; you cannot (and need not) also define a function named `plus` there.
 
 A few caveats:
 1. You can't redefine an existing operator with the same fixity.
