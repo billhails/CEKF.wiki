@@ -30,20 +30,11 @@ in f(1, 2, 3)  // 6
 Here `f` takes two arguments and returns a function. Calling `f(1,2,3)` applies
 `(1,2)` first, producing a new function, then applies the extra `3` to that result.
 
-You can chain more extras and even nest them:
+You can chain and nest multiple argument functions arbitrarily:
 
 ```
 let g = fn (a, b) { fn (c, d) { fn (e) { a + b + c + d + e } } };
 in g(1, 2, 3, 4, 5)  // 15
-```
-
-If at any point the intermediate result isn’t a function (for example, the
-original function returns a number), applying an extra argument is a type error at
-that point:
-
-```
-let h = fn (x, y) { x + y };
-in h(1, 2, 3)  // unification failed [type mismatch]
 ```
 
 Next: [Pattern Matching](Pattern-Matching)
