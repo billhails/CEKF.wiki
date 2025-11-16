@@ -12,4 +12,20 @@ Tuples are written between round braces with a leading hash, for example
 
 is a tuple of (int, char, list(char)).
 
+Tuples are useful when a `typedef` would be overkill, and additionally you can
+unpack tuples by direct assignment within a `let`, for example
+
+```
+let
+    fn multiValue() {
+        #(1, 2, 3)
+    }
+in {
+    let
+        #(a, b, c) = multiValue();
+    in
+       assert(a == 1 and b == 2 and c == 3)
+}
+```
+
 Next: [Functions](functions).
