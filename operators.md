@@ -35,7 +35,7 @@ operator "<_" 6 car;
 operator ">_" 6 cdr;
 ```
 
-General form is `[export] operator "<pattern>" [<associativity> default none] <precedence> <implementation>`
+General form is `[export] operator "<pattern>" [<associativity>] <precedence> <implementation>`
 
 The syntax is pretty self explanatory I think, the string in quotes is a pattern, where underscores are
 placeholders for arguments, so `"~_"` is prefix `~`, `"_+_"` is infix `+`, `"_!"` is postfix `!` etc.
