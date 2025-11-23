@@ -12,7 +12,7 @@ fn factorial (n) {
         h(n, 1)
 }
 
-postfix 120 "!" factorial;
+operator "_!" 13 factorial;
 ```
 
 and an example:
@@ -28,14 +28,17 @@ I've also removed special treatment for `@`, `@@`, prefix `<` and prefix `>` fro
 in the preamble as
 
 ```
-infix right 90 "@" cons;
-infix right 80 "@@" append;
-infix none 50 "<=>" COMPARISON;
-prefix 55 "<" car;
-prefix 55 ">" cdr;
+operator "_@_" right 10 cons;
+operator "_@@_" right 9 append;
+operator "_<=>_" none 5 COMPARISON;
+operator "<_" 6 car;
+operator ">_" 6 cdr;
 ```
 
-The syntax is pretty self explanatory I think, the number is precedence and I'll need to document
+The syntax is pretty self explanatory I think, the string in quotes is a pattern, where underscores are
+placeholders for arguments, so `"~_"` is prefix `~`, `"_+_"` is infix `+`, `"_!"` is postfix `!` etc.
+You can also embed more complex syntax, for example `operator "_[_]" left 5 lst.nth;` should allow list indexing like `lst[3]`.
+the number is precedence and I'll need to document
 the precedence of the core operators when they settle down but for now you can look in
 [`src/pratt_parser.c`](https://github.com/billhails/CEKF/blob/main/src/pratt_parser.c).
 The quoted operator can be anything that doesn't include whitespace and doesn't start with a digit or an
@@ -55,22 +58,22 @@ Export all operators defined in a namespace:
 namespace
 
 fn negate(x) { 0 - x }
-prefix 13 "~" negate;
+operator "-_" 13 negate;
 
 fn plus(a, b) { a + b }
-infix left 100 "plus" plus;
+operator "_plus_" left 100 plus;
 
 fn squared(x) { x * x }
-postfix 120 "squared" squared;
+operator "_squared" 120 squared;
 
 export operators;
 ```
 
-Selective export by fixity:
+Selective export during definition:
 
 ```
-export prefix "~";
-export infix "plus";
+export operator "-_" 13 negate;
+export operator "_plus_" left 100 plus;
 ```
 
 Import in another file:
@@ -78,7 +81,7 @@ Import in another file:
 ```
 let
     link "lib.fn" as ops;
-    import ops operators;             // or import ops prefix "~"; etc.
+    import ops operators;             // or import ops operator "~_"; etc.
 in
     assert(~5 == -5);
     assert(2 plus 3 == 5);
@@ -97,13 +100,13 @@ Imported operators are visible in their scope. Inner scopes can shadow them with
 ```
 let
     link "lib.fn" as ops;
-    import ops infix "plus";
+    import ops operator "_plus_";
 in
     assert(2 plus 3 == 5);
     {
         let
             fn times(a, b) { a * b };
-            infix left 100 "plus" times;   // shadow
+            operator "_plus_" left 100 times;   // shadow
         in
             assert(2 plus 3 == 6);
     }
@@ -117,8 +120,8 @@ At the point an operator is defined (or imported), the compiler generates a hygi
 ```
 let
     link "lib.fn" as ops;
-    import ops prefix "~";
-    import ops infix "plus";
+    import ops operator "~_";
+    import ops operator "_plus_";
 
     // Local function with same name as library's prefix callee (negate)
     fn negate(x) { 999 };
