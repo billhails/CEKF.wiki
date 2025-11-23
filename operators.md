@@ -39,7 +39,7 @@ General form is `[export] operator "<pattern>" [<associativity>] <precedence> <i
 
 The syntax is pretty self explanatory I think, the string in quotes is a pattern, where underscores are
 placeholders for arguments, so `"~_"` is prefix `~`, `"_+_"` is infix `+`, `"_!"` is postfix `!` etc.
-You can also embed more complex syntax, for example `operator "_[_]" left 5 lst.nth;` should allow list indexing like `lst[3]`.
+You can also embed more complex syntax, for example `operator "_[_]" left 5 lst.nth;` should allow list indexing like `myList[3]`.
 Associativity is `left`, `right` or `none` and defaults to `none`.
 the number is precedence and I'll need to document
 the precedence of the core operators when they settle down but for now you can look in
