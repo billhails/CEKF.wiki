@@ -1,4 +1,4 @@
-You can define your own prefix, infix and postfix operators.
+You can define your own operators.
 Here's an example I've already added to the preamble:
 
 ```
