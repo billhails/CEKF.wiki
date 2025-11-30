@@ -146,7 +146,7 @@ also used by the parser, but I haven't done that yet, the builtin was just to tr
 
 # Various Character Tests
 
-Building on the unicode suppoty above, there are builtins for the following tests. Each one accepts a character and returns a boolean:
+Building on the unicode support above, there are builtins for the following tests. Each one accepts a character and returns a boolean:
 
 * isalnum
 * isalpha
