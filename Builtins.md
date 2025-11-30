@@ -143,5 +143,32 @@ The builtin `unicode_category` has a type signature of `char -> unicode_general_
 
 Under the hood this is done with a huge lookup table of byte codes. I can only really justify having this table if it's
 also used by the parser, but I haven't done that yet, the builtin was just to try it out.
+
+# Various Character Tests
+
+Building on the unicode suppoty above, there are builtins for the following tests. Each one accepts a character and returns a boolean:
+
+* isalnum
+* isalpha
+* isascii
+* isblank
+* isclose
+* iscntrl
+* isdigit
+* isgraph
+* islower
+* isnumber
+* isopen
+* isprint
+* ispunct
+* isspace
+* issymbol
+* isupper
+* isvalid
+* isxdigit
+
+# Exit
+
+a simple builtin that takes an integer exit status and exits the program with that status.
  
 Next: [Operators](operators)

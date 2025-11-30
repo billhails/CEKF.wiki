@@ -22,7 +22,7 @@ print function will often reveal unnecessary details about your implementation t
 for example
 
 ```
-print(insert(1, "Hello", insert(2, goodbye, leaf)));
+print(insert(1, "Hello", insert(2, "goodbye", leaf)));
 ```
 
 Would produce something like:
@@ -58,7 +58,7 @@ print dictionary(pt, pu, d) {
 }
 ```
 
-After which `print(insert(1, "Hello", insert(2, goodbye, leaf)))` will produce:
+After which `print(insert(1, "Hello", insert(2, "goodbye", leaf)))` will produce:
 
 ```
 {
@@ -157,7 +157,7 @@ Looks like
 ```scheme
 ((lambda (x$0)
    (let (anf$1
-         (let (anf$3 (print$tuple$2 print$string print$int))
+         (let (anf$3 (print$tuple_2 print$string print$int))
            (print$list anf$3)))
      (let (anf$2 (anf$1 x$0))
        (let (anf$0 (putc "\n")) x$0))))
