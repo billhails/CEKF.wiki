@@ -97,7 +97,7 @@ shows a lambda interpreter for a very small language written in F♮ making use 
 
 ## Predefined Types
 
-The basic built-in types `number`, `char` and `bool`, as well as predefined library types like `list(t)` are available when you
+The basic built-in types `number` and `char`, as well as predefined library types like `bool` and `list(t)` are available when you
 want to constrain the types in a typedef more tightly. For example:
 ```
 typedef named_list(#t) { named(list(char), list(#t)) }
