@@ -11,7 +11,8 @@ in
 ```
 
 Note that `mul` is defined with two arguments but called with only one, resulting
-in a closure that accepts the second argument and performs the computation.
+in a closure that accepts the second argument and performs the computation. That
+closure is what gets handed to `map` which applies it to each element of the list.
 
 
 ### Over-application (extra arguments)
