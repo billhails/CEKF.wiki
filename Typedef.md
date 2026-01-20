@@ -130,8 +130,7 @@ Which is of type `either(number, list(#a)) -> number`.
 
 ## The `maybe` type
 
-Another great example is the `maybe` type. This is defined in the standard
-prelude:
+Another great example is the `maybe` type. This is defined in the preamble:
 
 ```
 typedef maybe(#t) { nothing | some(#t) }
@@ -153,9 +152,13 @@ let
 in
     ...
     switch(lookup(d, k)) {
-        (some(v)) { // handle success
+        (some(v)) {
+            // handle success
+            print v
         }
-        (nothing) { // handle failure
+        (nothing) {
+            // handle failure
+            print "not found"
         }
     }
 ```
