@@ -1,7 +1,9 @@
 ```
 true and false;
 ```
+
 is `false`. You receive similarly sensible results for `or`, `xor` and `not`, as well as the more esoteric `nand`, `nor` and `xnor`, and comparison operators return boolean values:
+
 ```
 10 < 12 and 12 < 14; // true
 ```
@@ -47,7 +49,38 @@ switch (a <=> b) {
 
 The spaceship operator implementation as you might expect is actually used by all the other comparison operators. As mentioned
 above this is fairly straightforward for most types, but complex numbers are points on a plane and have no well-defined linear sequence.
-In order to allow them to sort the algorithm is as follows:
+To allow deterministic sorting anyway, the implementation uses a geometric tie-break strategy.
+
+For a complex number $z = x + yi$, define the sort key:
+
+$$
+K(z) = (x + y,\; x)
+$$
+
+and compare keys lexicographically.
+
+Equivalent pseudocode:
+
+```
+let ax = com_real(a);
+let ay = com_imag(a) / 1i;
+let bx = com_real(b);
+let by = com_imag(b) / 1i;
+
+switch ((ax + ay) <=> (bx + by)) {
+  (lt) { lt }
+  (gt) { gt }
+  (eq) {
+    switch (ax <=> bx) {
+      (lt) { lt }
+      (eq) { eq }
+      (gt) { gt }
+    }
+  }
+}
+```
+
+This is equivalent to the current implementation:
 
 ```
 switch(com_real(a) <=> com_real(b), com_imag(a) / 1i <=> com_imag(b) / 1i) {
@@ -77,11 +110,27 @@ A picture should help:
 
 ![complex comparison](https://raw.githubusercontent.com/billhails/CEKF/main/docs/ComplexComparison.png)
 
-> This might be crazy, but the idea is given that `a != b` if you draw the line `y = -x + c` through point `a`,
-> then everything to the right of or above that line can be considered greater than `a` and everything to the
-> left or below can be considered less than `a`. If point `b` is on the same line, then if `b` is to the left of
-> `a` it is less than `a` else it is greater than `a`. This means that two numbers
-> will sort in the same order regardless of the order they are compared (`<=>` remains commutative),
-> though the left/right choice in the second condition where a and b are on the same line is arbitrary.
+> Intuition: lines of constant $x+y$ have slope $-1$. First compare which line each point is on.
+> If both points are on the same line, compare $x$ to break the tie.
+> The tie-break axis is arbitrary, but fixed, so the ordering is deterministic and consistent.
+
+### Possible vector adaptation (proposal only)
+
+This is not part of the current language, but the same pattern can be reused later if vectors are introduced.
+
+For $v=(v_1,\dots,v_n)$, a direct generalization is to compare by:
+
+$$
+K(v) = \left(\sum_i v_i,\; v_1,\; v_2,\; \dots,\; v_n\right)
+$$
+
+lexicographically (after validating equal dimensions).
+
+That keeps the same design principle:
+
+1. compare by a projection (the sum),
+2. break ties by a fixed coordinate order.
+
+Whether vectors should be in the numeric tower or a separate type family is still an open design choice.
 
 Next: [Conditionals](Conditionals)
