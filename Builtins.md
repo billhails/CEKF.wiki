@@ -141,8 +141,8 @@ typedef unicode_general_category_type {
 The builtin `unicode_category` has a type signature of `char -> unicode_general_category_type`. You can read a description of the categories
 [on wikipedia](https://en.wikipedia.org/wiki/Unicode_character_property#General_Category).
 
-Under the hood this is done with a huge lookup table of byte codes. I can only really justify having this table if it's
-also used by the parser, but I haven't done that yet, the builtin was just to try it out.
+Under the hood this is done with a huge lookup table of byte codes. I can only really justify having this table because it's
+also used by the parser.
 
 # Various Character Tests
 

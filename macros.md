@@ -56,7 +56,7 @@ Which is just what is required.
 ## Thunking and Forcing
 
 As part of the macro work, we've finally added a true thunk type to the type system, so a function
-of no arguments like `fn () { 10 }` no longer has the incorrect type `number` but instead has the
+of no arguments like `fn () { 10 }` no longer has the type `number` but instead has the
 type `#() -> number` (thunk of number). Macros like `AND` above gain correct types, so `AND` is
 `(#() -> bool) -> (#() -> bool) -> bool`.
 

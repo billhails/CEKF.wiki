@@ -97,7 +97,7 @@ shows a lambda interpreter for a very small language written in F♮ making use 
 
 ## Predefined Types
 
-The basic built-in types `int`, `char`, `bool`, `nothing` and `list(t)` are available when you
+The basic built-in types `number` and `char`, as well as predefined library types like `bool` and `list(t)` are available when you
 want to constrain the types in a typedef more tightly. For example:
 ```
 typedef named_list(#t) { named(list(char), list(#t)) }
@@ -118,7 +118,7 @@ Allows us to create lists like:
 ```
 mix = [ left(1), left(2), right("hello"), right("goodbye") ];
 ```
-After this, the type of `mix` is `list(either(int, string))`. you could for example `map`
+After this, the type of `mix` is `list(either(number, string))`. you could for example `map`
 over this list with a function like:
 ```
 fn len_or_val {
@@ -126,12 +126,11 @@ fn len_or_val {
     (right(v)) { list.length(v) }
 }
 ```
-Which is of type `either(int, list(#a)) -> int`.
+Which is of type `either(number, list(#a)) -> number`.
 
 ## The `maybe` type
 
-Another great example is the `maybe` type. This is defined in the standard
-prelude:
+Another great example is the `maybe` type. This is defined in the preamble:
 
 ```
 typedef maybe(#t) { nothing | some(#t) }
@@ -153,9 +152,13 @@ let
 in
     ...
     switch(lookup(d, k)) {
-        (some(v)) { // handle success
+        (some(v)) {
+            // handle success
+            print v
         }
-        (nothing) { // handle failure
+        (nothing) {
+            // handle failure
+            print "not found"
         }
     }
 ```

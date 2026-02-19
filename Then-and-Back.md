@@ -19,7 +19,7 @@ let
 in            
     x = one_of([1, 2, 3, 4, 5]);
     require(x == 4);
-    print(x); // 4
+    assert(x == 4);
 ```
 The function
 `one_of` is defined to first return the head of its argument list, then if backtracked to it recurses on
@@ -29,7 +29,7 @@ The `let` body then defines `x` to be `one_of` the numbers 1, 2, 3, 4 or 5, then
 x be 4 (which repeatedly backtracks into `one_of` until `one_of` returns 4) then the `require`
 succeeds and the expression prints `x` which is now 4.
 
-Here's a more involved example, generating pythagorean triples where x squared plus y squared equals z squared.
+Here's a more interesting example, generating Pythagorean triples where x squared plus y squared equals z squared.
 
 ```
 fn integers_from(n) {
