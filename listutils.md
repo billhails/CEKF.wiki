@@ -39,4 +39,7 @@ At the time of writing it includes the following functions.
 | `sort(lst)` | `list(#a) -> list(#a)` | Sorts the list using the standard `<=>` operator. |
 | `cmpBy(fun)` | `(#a -> #b) -> #a -> #a -> cmp` | returns a function `fn (a, b) { fun(a) <=> fun(b) }` |
 
+`listutils.fn` also exports a number of operators and macros. For example `|>` is infix `map` (`list |> fn`) and `|?` is infix `filter`.
+`lco` is a syntax macro for basic list comprehensions that allows i.e. `lco[x + 1 for x in xs where x > 2, x < 20]`.
+
 Next: [Amb Utils](ambutils).
