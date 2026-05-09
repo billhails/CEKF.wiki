@@ -39,4 +39,4 @@ At the time of writing it includes the following functions.
 | `sort(lst)` | `list(#a) -> list(#a)` | Sorts the list using the standard `<=>` operator. |
 | `cmpBy(fun)` | `(#a -> #b) -> #a -> #a -> cmp` | returns a function `fn (a, b) { fun(a) <=> fun(b) }` |
 
-Next: [Anb Utils](ambutils).
+Next: [Amb Utils](ambutils).
