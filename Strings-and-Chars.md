@@ -30,7 +30,7 @@ The language has reasonable Unicode support. Unicode characters outside of the A
 and in literal strings and characters. Currently the only supported encoding for input and output is UTF-8. Unicode escape sequences
 of the form `\uxxx;` (where `xxx` is one or more hexadecimal digits) can also be used in strings and characters.
 
-There is also a `unicode_category` builtin that can categorise individual characters, see [builtins](Builtins.md).
+There is also a `unicode_category` builtin that can categorise individual characters, see [builtins](Builtins).
 
 Here's a small example from the tests.
 
