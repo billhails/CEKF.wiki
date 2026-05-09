@@ -1,6 +1,6 @@
 Lists are immutable. All the list operators make and return copies if necessary.
 
-A list is written between `[` and `]` with commas as separators. For example:
+A list may be written between `[` and `]` with commas as separators. For example:
 ```
 [5 + 5, 12]; // [10, 12]
 ```
