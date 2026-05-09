@@ -26,9 +26,11 @@ prints as `"Hi"`.
 
 ## Unicode
 
-The language has basic Unicode support. Unicode characters outside of the ASCII range can be used in variable names
+The language has reasonable Unicode support. Unicode characters outside of the ASCII range can be used in variable names
 and in literal strings and characters. Currently the only supported encoding for input and output is UTF-8. Unicode escape sequences
 of the form `\uxxx;` (where `xxx` is one or more hexadecimal digits) can also be used in strings and characters.
+
+There is also a `unicode_category` builtin that can categorise individual characters, see [builtins](Builtins.md).
 
 Here's a small example from the tests.
 
@@ -38,13 +40,11 @@ let
 
     Σ = "abc\u03b1;\u03b2;\u03b3;";
     Ψ = "abcαβγ";
-    F♮ = "cool";
 in
     assert(list.length(Σ) == 6);
     assert(list.length(Ψ) == 6);
     assert(Σ == Ψ);
     assert('\u03b1;' == 'α');
-    assert(F♮ == "cool");
 ```
 
 Next: [Tuples](tuples)
