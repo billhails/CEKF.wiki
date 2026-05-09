@@ -7,4 +7,6 @@ The small `ioutils.fn` file provides some basic functions for working with file 
 | `with_buffer` | `(file -> #t) -> maybe(#t)` | Opens a buffer and passes it to the handler, returning a `maybe` of the result. |
 | `to_string` | `#t -> string` | Uses `with_buffer` to write the `#t` to a buffer then read back the result (which is why it's in ioutils) |
 
+`ioutils.fn` also exports a useful little operator: `$` is prefix `to_string`.
+
 Next: [Built-Ins](Builtins)
