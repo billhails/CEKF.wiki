@@ -10,7 +10,7 @@ Given the above, you can create a `lst` of integers like this:
 pair(1, pair(2, pair(3, null)))
 ```
 
-In fact, the `list` type is not built in, it is defined exactly like this in a standard prelude, specifically as:
+In fact, the `list` type is not built in, it is defined exactly like this in a standard preamble, specifically as:
 
 ```
 typedef list(#t) { nil | cons(#t, list(#t)) }
