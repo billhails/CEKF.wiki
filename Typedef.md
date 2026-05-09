@@ -141,7 +141,7 @@ value, or causing an error in this situation, you return a `maybe` of the value,
 your caller to handle the situation:
 
 ```
-// lookup:: dict(#k, #v) -> #k -> maybe(#t)
+// lookup:: dict(#k, #v) -> #k -> maybe(#v)
 let
     fn lookup(dict, key) {
         ....
