@@ -13,7 +13,7 @@ The `as` part is *not* optional, in this example it defines the symbol `list` to
 contents of the nominated file. The functions, types and type constructors defined in that file become available
 by prepending them with the namespace and a dot.
 
-Files to be imported as namespaces must begin with the keyword `namespace` and consist only of `typedef`s, functions
+Files to be linked as namespaces must begin with the keyword `namespace` and consist only of `typedef`s, functions
 and declarations at the top-level.
 No nests or `let`/`in` constructs are valid at the top-level of a namespace file. User-defined print functions
 (see [Print](Print)) are valid in namespaces.
