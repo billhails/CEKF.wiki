@@ -64,3 +64,5 @@ other functions can benefit from having lazy arguments. For that reason there ar
 operators defined in the preamble: prefix `&` wraps its argument in a thunk, and prefix `*` forces a
 thunk. There is no real value to these operators other than being slightly easier to type than the equivalent
 `fn () { x }` and `x()`.
+
+Next: [Macros](macros)
