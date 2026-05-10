@@ -1,67 +1,89 @@
-There is now some very basic macro-like support implemented in the lambda conversion step
-(where we go from the abstract syntax tree to a lambda representation). It isn't a true
-macro facility, in fact what I'm calling "macros" are really just lazy functions.
-For example in the preamble we now have:
+Macros in F♮ are a little unusual. Rather than being templates for substitution they invoke syntax rules that guide the parser.
 
-```
-macro AND(a, b) { if (a) { b } else { false } }
+The best way to describe them is by example. In `listutils.fn` is a definition of a macro for list comprehensions called `lco`.
 
-infix left 30 "and" AND;
-```
-And similarly for the other logical operators. Note this preserves
-the short circuiting of the `and`,  e.g.
+With `lco` you can write:
 
-```
-let
-    fn a() { print "a called"; false }
-    fn b() { print "b called"; true }
-    fn c() { print "c called"; true }
-in
-    a() and b() or c();
-```
-prints:
-```
-a called
-c called
+```fn
+lco [ x + 1 for x in xs where x > 2, x < 20 ]
 ```
 
-How this works is, the macro is parsed and converted to a function
-and a note made in the compile-time environment that it is a
-macro. Then if it is invoked later, each of it's arguments
-is wrapped in a thunk before passing them to the function.
-Likewise within the macro body, any reference to a formal argument
-`a` is replaced with a call to that argument `a()`. To return to the `AND`
-example from above
+And that will expand to
 
-```
-macro AND(a, b) { if (a) { b } else { false } }
+```fn
+list.map(fn (x) { x + 1 },
+         list.filter(fn (x) { x > 2 },
+                     list,filter(fn (x) { x < 20 }, xs)));
 ```
 
-is rewritten to
+`lco` is defined as follows:
 
+```fn
+export macro lco: Expr internalLco;
+
+syntax internalLco ::= "["
+    exp: Expr
+    "for" x: Name
+    "in" xs: Expr
+    filters: Syntax(whereClauses(x, xs))
+"]" {
+    map(fn (x) { exp }, filters)
+};
+
+syntax whereClauses(x, xs) ::= empty { xs }
+                            | "where" cond: Expr
+                                rest: Syntax(moreFilters(x, xs)) {
+    filter(fn (x) { cond }, rest)
+};
+
+syntax moreFilters(x, xs) ::= { xs }
+| "," cond: Expr rest: Syntax(moreFilters(x, xs)) {
+    filter(fn (x) { cond }, rest)
+};
 ```
-fn AND(a, b) { if (a()) { b() } else { false } }
+
+The `macro` declaration merely states that `lco` returns an expression (`: Expr`) and hands control to a
+syntax rule that does the heavy lifting. If a macro is intended to expand to a definition, use `Def` instead of `Expr`.
+
+Syntax rules are introduced by the `syntax` keyword and describe a limited BNF-style grammar using quoted strings to
+match literal tokens. So you can read:
+
+```fn
+syntax internalLco ::= "["                  // parse a literal "["
+    exp: Expr                               // parse an expression and save it in `exp`
+    "for"                                   // parse a literal "for"
+    x: Name                                 // parse a name and store it in `x`
+    "in"                                    // literal "in"
+    xs: Expr                                // expression stored in `xs`
+    filters: Syntax(whereClauses(x, xs))    // hand off to another syntax rule, passing it `x` and `xs`, store that result in `filters`
+"]"                                         // literal "]" to close
+{
+    map(fn (x) { exp }, filters)            // result of the syntax rule is the outer map wrapping the inner filters
+};
 ```
 
-and likewise any call to `AND(a(), b())` becomes `AND(fn () {a()}, fn () {b()})` which a subsequent
-generic optimization step will transform to `AND(a, b)`, because `fn () { a () }` can be
-reduced to just `a`. In summary
+Continuing
 
+```fn
+syntax whereClauses(x, xs) ::= empty { xs }                    // if there is no `where` clause return just the list
+                            |                                  // BNF-style otherwise
+                              "where"                          // match `where`
+                              cond: Expr                       // parse an expression and store it in `cond`
+                              rest: Syntax(moreFilters(x, xs)) // hand off to another syntax rule, passing `x` and `xs`
+{
+    filter(fn (x) { cond }, rest)        // result is the rest of the filters, wrapped in this `cond` filter
+};
 ```
-AND(a(), b()) => if (a()) { b() } else { false }
+
+And to tie it all up, this is just a repeat of `whereClauses` but with `","` instead of `"where"`, and recursing on itself.
+
+```fn
+syntax moreFilters(x, xs) ::= { xs }                  // if no more filters return `xs` (`empty` token is optional)
+                            | 
+                             ","
+                             cond: Expr
+                             rest: Syntax(moreFilters(x, xs))
+{
+    filter(fn (x) { cond }, rest)
+};
 ```
-
-Which is just what is required.
-
-## Thunking and Forcing
-
-As part of the macro work, we've finally added a true thunk type to the type system, so a function
-of no arguments like `fn () { 10 }` no longer has the type `number` but instead has the
-type `#() -> number` (thunk of number). Macros like `AND` above gain correct types, so `AND` is
-`(#() -> bool) -> (#() -> bool) -> bool`.
-
-While macros automatically have their arguments thunked and then forced (applied) at the point of use,
-other functions can benefit from having lazy arguments. For that reason there are a couple of new
-operators defined in the preamble: prefix `&` wraps its argument in a thunk, and prefix `*` forces a
-thunk. There is no real value to these operators other than being slightly easier to type than the equivalent
-`fn () { x }` and `x()`.
