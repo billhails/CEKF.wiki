@@ -31,8 +31,7 @@ syntax internalLco ::= "["
 };
 
 syntax whereClauses(x, xs) ::= empty { xs }
-                            | "where" cond: Expr
-                                rest: Syntax(moreFilters(x, xs)) {
+| "where" cond: Expr rest: Syntax(moreFilters(x, xs)) {
     filter(fn (x) { cond }, rest)
 };
 
