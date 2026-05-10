@@ -10,7 +10,7 @@ Tuples are written between round braces with a leading hash, for example
 #(1, 'a', "hello")
 ```
 
-is a tuple of (int, char, list(char)).
+is a 3-tuple of (int, char, list(char)).
 
 Tuples are useful when a `typedef` would be overkill, and additionally you can
 unpack tuples by direct assignment within a `let`, for example
