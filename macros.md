@@ -26,18 +26,18 @@ syntax internalLco ::= "["
     "for" x: Name
     "in" xs: Expr
     filters: Syntax(whereClauses(x, xs))
-"]" {
-    map(fn (x) { exp }, filters)
+"]" quote {
+    map(fn (unquote x) { unquote exp }, unquote filters)
 };
 
 syntax whereClauses(x, xs) ::= empty { xs }
-| "where" cond: Expr rest: Syntax(moreFilters(x, xs)) {
-    filter(fn (x) { cond }, rest)
+| "where" cond: Expr rest: Syntax(moreFilters(x, xs)) quote {
+    filter(fn (unquote x) { unquote cond }, unquote rest)
 };
 
 syntax moreFilters(x, xs) ::= { xs }
-| "," cond: Expr rest: Syntax(moreFilters(x, xs)) {
-    filter(fn (x) { cond }, rest)
+| "," cond: Expr rest: Syntax(moreFilters(x, xs)) quote {
+    filter(fn (unquote x) { unquote cond }, unquote rest)
 };
 ```
 
@@ -64,9 +64,9 @@ syntax internalLco ::= "["                  // Parse a literal "[".
     filters: Syntax(whereClauses(x, xs))    // Hand off to another syntax rule, passing it
                                             // `x` and `xs`, store the result in `filters`.
 "]"                                         // literal "]" to close
-{
-    map(fn (x) { exp }, filters)            // Result of this syntax rule is the outer map
-                                            // wrapping the inner filters.
+quote {
+    map(fn (unquote x) { unquote exp },     // Result of this syntax rule is the outer map
+        unquote filters)                    // wrapping the inner filters.
 };
 ```
 
@@ -78,9 +78,9 @@ syntax whereClauses(x, xs) ::= empty { xs } // If there is no `where` clause jus
     "where"                                 // Match `where`.
     cond: Expr                              // Parse an expression and store it in `cond`.
     rest: Syntax(moreFilters(x, xs))        // Hand off to another syntax rule, passing `x` and `xs`.
-{
-    filter(fn (x) { cond }, rest)           // Result is the rest of the filters, wrapped
-                                            // in this `cond` filter.
+quote {
+    filter(fn (unquote x) { unquote cond }, // Result is the rest of the filters, wrapped
+           unquote rest)                    // in this `cond` filter.
 };
 ```
 
@@ -92,8 +92,8 @@ syntax moreFilters(x, xs) ::= { xs }   // If no more filters return `xs` (`empty
     ","
     cond: Expr
     rest: Syntax(moreFilters(x, xs))
-{
-    filter(fn (x) { cond }, rest)
+quote {
+    filter(fn (unquote x) { unquote cond }, unquote rest)
 };
 ```
 
