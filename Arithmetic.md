@@ -28,7 +28,7 @@ F♮ supports the following numeric types:
 The standard formats for literal floating point and integer decimals are recognised, hexadecimal integers are
 prefixed by `0x` or `0X`, additionally imaginary numbers (decimal, hex or float) have the suffix `i` (no space) and you can use
 underscores `_` within any sequence of digits to improve readability. It's probably worth pointing out that you have to write
-`1i` to get `i`, `i` by itself is not treated specially (I may change this).
+`1i` to get `i`, `i` by itself is not treated specially.
 
 Coercion is as follows, somewhat complicated by complex numbers which can have integer, float or rational components.
 
