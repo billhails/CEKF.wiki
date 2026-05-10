@@ -23,7 +23,7 @@ searched can be supplied on the command line with the `--include=dir` option.
 
 ## Import and Export
 
-plain (non-lazy) functions can be imported from a namespace using the following direcive:
+plain (non-lazy) functions can be imported from a namespace using the following directive:
 
 ```fn
 import <namespace>.<function> [as <alias>];
