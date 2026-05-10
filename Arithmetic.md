@@ -4,14 +4,19 @@
 
 Standard operators are
 
-| op   | name                           |
-|------|--------------------------------|
-| `+`  | addition                       |
-| `-`  | subtraction and unary negation |
-| `*`  | multiplication                 |
-| `/`  | division                       |
-| `%`  | modulus                        |
-| `**` | exponentiation                 |
+| op    | name                           |
+|-------|--------------------------------|
+| `+`   | addition                       |
+| `-`   | subtraction and unary negation |
+| `*`   | multiplication                 |
+| `/`   | division                       |
+| `%`   | modulus                        |
+| `**`  | exponentiation                 |
+| `gcd` | greatest common denominator    |
+| `lcm` | least common multiplier        |
+
+It might seem odd to have `gcd` and `lcm` as primitives, but they are needed internally for rationals so there is
+no real overhead adding them as primitives.
 
 F♮ supports the following numeric types:
 
