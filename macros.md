@@ -42,7 +42,8 @@ syntax moreFilters(x, xs) ::= { xs }
 };
 ```
 
-The `macro` declaration merely states that `lco` returns an expression (`: Expr`) and hands control to a
+The `macro` declaration merely registers `lco` as a trigger token, states that `lco` returns an expression (`: Expr`)
+and hands control to a
 syntax rule that does the heavy lifting. If a macro is intended to expand to a definition, use `Def` instead of `Expr`.
 
 Syntax rules are introduced by the `syntax` keyword and describe a limited BNF-style grammar using quoted strings to
