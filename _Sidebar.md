@@ -19,6 +19,7 @@
    * [List Utils](listutils)
    * [Amb Utils](ambutils)
    * [IO Utils](ioutils)
+* [User defined opertors](User-Defined-Operators)
 * [Built-Ins](Builtins)
 * [User-Defined Operators](operators)
 * [Macros](macros)
