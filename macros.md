@@ -80,7 +80,8 @@ syntax whereClauses(x, xs) ::= empty { xs } // if there is no `where` clause ret
           cond: Expr                        // parse an expression and store it in `cond`
           rest: Syntax(moreFilters(x, xs))  // hand off to another syntax rule, passing `x` and `xs`
 {
-    filter(fn (x) { cond }, rest)           // result is the rest of the filters, wrapped in this `cond` filter
+    filter(fn (x) { cond }, rest)           // result is the rest of the filters, wrapped
+                                            // in this `cond` filter
 };
 ```
 
