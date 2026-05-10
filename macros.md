@@ -87,7 +87,7 @@ quote {
 And to tie it all up, this is just a repeat of `whereClauses` but with `","` instead of `"where"`, and recursing on itself.
 
 ```fn
-syntax moreFilters(x, xs) ::= { xs }   // If no more filters return `xs` (`empty` token is optional).
+syntax moreFilters(x, xs) ::= { xs }   // `empty` token is optional.
 |
     ","
     cond: Expr
