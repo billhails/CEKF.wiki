@@ -73,7 +73,7 @@ syntax internalLco ::= "["                  // Parse a literal "[".
 Continuing
 
 ```fn
-syntax whereClauses(x, xs) ::= empty { xs } // If there is no `where` clause return just the list.
+syntax whereClauses(x, xs) ::= empty { xs } // If there is no `where` clause just return the list.
                             |               // BNF-style "otherwise".
           "where"                           // Match `where`.
           cond: Expr                        // Parse an expression and store it in `cond`.
