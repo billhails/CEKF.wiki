@@ -21,6 +21,33 @@ No nests or `let`/`in` constructs are valid at the top-level of a namespace file
 The path to the file to be linked is initially taken as relative to the parent file, but additional directories to be
 searched can be supplied on the command line with the `--include=dir` option.
 
+## Import and Export
+
+plain (non-lazy) functions can be imported from a namespace using the following direcive:
+
+```fn
+import <namespace>.<function> [as <alias>];
+```
+
+after which `<function>` or `<alias>` is an alias for `<namespace>.<function>`.
+
+Operators can be imported similarly:
+
+```fn
+import <namespace> operator <template-string>;
+```
+
+where `<template-string>` is the same string used to define the operator, i.e. `"_|>_"`.
+
+Macros can also be imported as:
+
+```fn
+import <namespace> macro <name>;
+```
+
+Operators and macros to be imported must be prefixed with the `export` keyword at the point of their definition
+in the namespace. Functions do not need to be exported.
+
 ## Utility Libraries
 
 I've started to build out some basic library support using namespaces. Currently there is only `listutils.fn` and `ambutils.fn`
