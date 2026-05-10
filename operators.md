@@ -142,4 +142,4 @@ A few caveats:
 3. If you define an operator with the same name as an existing function it will mask the
    function (but can still be used as an operator).
 
-Next: [Macros](macros)
+Next: [Lazy Functions](Lazy-Functions)
