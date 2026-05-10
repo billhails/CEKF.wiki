@@ -42,6 +42,12 @@ syntax moreFilters(x, xs) ::= { xs }
 };
 ```
 
+From the top:
+
+```fn
+export macro lco: Expr internalLco;
+```
+
 The `macro` declaration merely registers `lco` as a trigger token, states that `lco` returns an expression (`: Expr`)
 and hands control to a
 syntax rule that does the heavy lifting. If a macro is intended to expand to a definition, use `Def` instead of `Expr`.
@@ -56,10 +62,10 @@ syntax internalLco ::= "["                  // parse a literal "["
     x: Name                                 // parse a name and store it in `x`
     "in"                                    // literal "in"
     xs: Expr                                // expression stored in `xs`
-    filters: Syntax(whereClauses(x, xs))    // hand off to another syntax rule, passing it `x` and `xs`, store that result in `filters`
+    filters: Syntax(whereClauses(x, xs))    // hand off to another syntax rule, passing it `x` and `xs`, store the result in `filters`
 "]"                                         // literal "]" to close
 {
-    map(fn (x) { exp }, filters)            // result of the syntax rule is the outer map wrapping the inner filters
+    map(fn (x) { exp }, filters)            // result of this syntax rule is the outer map wrapping the inner filters
 };
 ```
 
