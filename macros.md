@@ -78,7 +78,7 @@ syntax whereClauses(x, xs) ::= empty { xs }                    // if there is no
 And to tie it all up, this is just a repeat of `whereClauses` but with `","` instead of `"where"`, and recursing on itself.
 
 ```fn
-syntax moreFilters(x, xs) ::= { xs }                  // if no more filters return `xs` (`empty` token is optional)
+syntax moreFilters(x, xs) ::= { xs }   // if no more filters return `xs` (`empty` token is optional)
                             | 
                              ","
                              cond: Expr
