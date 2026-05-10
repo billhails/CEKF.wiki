@@ -1,4 +1,4 @@
-Macros in F♮ are a little unusual. Rather than being templates for substitution they invoke syntax rules that guide the parser.
+Macros in F♮ are a little unusual. Instead of being templates for substitution, they invoke syntax rules that guide the parser.
 
 The best way to describe them is by example. In `listutils.fn` is a definition of a macro for list comprehensions called `lco`.
 
