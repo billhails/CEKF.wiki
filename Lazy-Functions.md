@@ -2,15 +2,15 @@ Lazy functions are functions that take their arguments unevaluated (actually wra
 
 For example in the preamble we now have:
 
-```
+```fn
 lazy fn AND(a, b) { if (a) { b } else { false } }
-
-infix left 30 "and" AND;
+lazy operator "_and_" left 3 AND;
 ```
+
 And similarly for the other logical operators. Note this preserves
 the short circuiting of the `and`,  e.g.
 
-```
+```fn
 let
     fn a() { print "a called"; false }
     fn b() { print "b called"; true }
@@ -18,8 +18,10 @@ let
 in
     a() and b() or c();
 ```
+
 prints:
-```
+
+```fn
 a called
 c called
 ```
@@ -32,13 +34,13 @@ Likewise within the macro body, any reference to a formal argument
 `a` is replaced with a call to that argument `a()`. To return to the `AND`
 example from above
 
-```
+```fn
 lazy fn AND(a, b) { if (a) { b } else { false } }
 ```
 
 is rewritten to
 
-```
+```fn
 fn AND(a, b) { if (a()) { b() } else { false } }
 ```
 
@@ -46,7 +48,7 @@ and likewise any call to `AND(a(), b())` becomes `AND(fn () {a()}, fn () {b()})`
 generic optimization step will transform to `AND(a, b)`, because `fn () { a () }` can be
 reduced to just `a`. In summary
 
-```
+```fn
 AND(a(), b()) => if (a()) { b() } else { false }
 ```
 
