@@ -1,0 +1,1 @@
+Lazy functions are functions that take their arguments unevaluated (actually wrapped in thunks) and evaluate them only on-demand.
