@@ -74,7 +74,7 @@ Continuing
 
 ```fn
 syntax whereClauses(x, xs) ::= empty { xs } // If there is no `where` clause just return the list.
-                            |               // BNF-style "otherwise".
+|                                           // BNF-style "otherwise".
           "where"                           // Match `where`.
           cond: Expr                        // Parse an expression and store it in `cond`.
           rest: Syntax(moreFilters(x, xs))  // Hand off to another syntax rule, passing `x` and `xs`.
@@ -88,10 +88,10 @@ And to tie it all up, this is just a repeat of `whereClauses` but with `","` ins
 
 ```fn
 syntax moreFilters(x, xs) ::= { xs }   // If no more filters return `xs` (`empty` token is optional).
-                            | 
-                             ","
-                             cond: Expr
-                             rest: Syntax(moreFilters(x, xs))
+|
+          ","
+          cond: Expr
+          rest: Syntax(moreFilters(x, xs))
 {
     filter(fn (x) { cond }, rest)
 };
