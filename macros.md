@@ -62,23 +62,25 @@ syntax internalLco ::= "["                  // parse a literal "["
     x: Name                                 // parse a name and store it in `x`
     "in"                                    // literal "in"
     xs: Expr                                // expression stored in `xs`
-    filters: Syntax(whereClauses(x, xs))    // hand off to another syntax rule, passing it `x` and `xs`, store the result in `filters`
+    filters: Syntax(whereClauses(x, xs))    // hand off to another syntax rule, passing it
+                                            // `x` and `xs`, store the result in `filters`
 "]"                                         // literal "]" to close
 {
-    map(fn (x) { exp }, filters)            // result of this syntax rule is the outer map wrapping the inner filters
+    map(fn (x) { exp }, filters)            // result of this syntax rule is the outer map
+                                            // wrapping the inner filters
 };
 ```
 
 Continuing
 
 ```fn
-syntax whereClauses(x, xs) ::= empty { xs }                    // if there is no `where` clause return just the list
-                            |                                  // BNF-style otherwise
-                              "where"                          // match `where`
-                              cond: Expr                       // parse an expression and store it in `cond`
-                              rest: Syntax(moreFilters(x, xs)) // hand off to another syntax rule, passing `x` and `xs`
+syntax whereClauses(x, xs) ::= empty { xs } // if there is no `where` clause return just the list
+                            |               // BNF-style otherwise
+          "where"                           // match `where`
+          cond: Expr                        // parse an expression and store it in `cond`
+          rest: Syntax(moreFilters(x, xs))  // hand off to another syntax rule, passing `x` and `xs`
 {
-    filter(fn (x) { cond }, rest)        // result is the rest of the filters, wrapped in this `cond` filter
+    filter(fn (x) { cond }, rest)           // result is the rest of the filters, wrapped in this `cond` filter
 };
 ```
 
