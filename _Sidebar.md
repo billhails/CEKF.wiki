@@ -21,5 +21,6 @@
    * [IO Utils](ioutils)
 * [Built-Ins](Builtins)
 * [User-Defined Operators](operators)
+* [Lazy Functions](Lazy-Functions)
 * [Macros](macros)
 * [Command Line Arguments](command-line)
