@@ -56,39 +56,39 @@ Syntax rules are introduced by the `syntax` keyword and describe a limited BNF-s
 match literal tokens. So you can read:
 
 ```fn
-syntax internalLco ::= "["                  // parse a literal "["
-    exp: Expr                               // parse an expression and save it in `exp`
-    "for"                                   // parse a literal "for"
-    x: Name                                 // parse a name and store it in `x`
-    "in"                                    // literal "in"
-    xs: Expr                                // expression stored in `xs`
-    filters: Syntax(whereClauses(x, xs))    // hand off to another syntax rule, passing it
-                                            // `x` and `xs`, store the result in `filters`
+syntax internalLco ::= "["                  // Parse a literal "[".
+    exp: Expr                               // Parse an expression and save it in `exp`.
+    "for"                                   // Parse a literal "for".
+    x: Name                                 // Parse a name and store it in `x`.
+    "in"                                    // Literal "in".
+    xs: Expr                                // Expression stored in `xs`.
+    filters: Syntax(whereClauses(x, xs))    // Hand off to another syntax rule, passing it
+                                            // `x` and `xs`, store the result in `filters`.
 "]"                                         // literal "]" to close
 {
-    map(fn (x) { exp }, filters)            // result of this syntax rule is the outer map
-                                            // wrapping the inner filters
+    map(fn (x) { exp }, filters)            // Result of this syntax rule is the outer map
+                                            // wrapping the inner filters.
 };
 ```
 
 Continuing
 
 ```fn
-syntax whereClauses(x, xs) ::= empty { xs } // if there is no `where` clause return just the list
-                            |               // BNF-style otherwise
-          "where"                           // match `where`
-          cond: Expr                        // parse an expression and store it in `cond`
-          rest: Syntax(moreFilters(x, xs))  // hand off to another syntax rule, passing `x` and `xs`
+syntax whereClauses(x, xs) ::= empty { xs } // If there is no `where` clause return just the list.
+                            |               // BNF-style "otherwise".
+          "where"                           // Match `where`.
+          cond: Expr                        // Parse an expression and store it in `cond`.
+          rest: Syntax(moreFilters(x, xs))  // Hand off to another syntax rule, passing `x` and `xs`.
 {
-    filter(fn (x) { cond }, rest)           // result is the rest of the filters, wrapped
-                                            // in this `cond` filter
+    filter(fn (x) { cond }, rest)           // Result is the rest of the filters, wrapped
+                                            // in this `cond` filter.
 };
 ```
 
 And to tie it all up, this is just a repeat of `whereClauses` but with `","` instead of `"where"`, and recursing on itself.
 
 ```fn
-syntax moreFilters(x, xs) ::= { xs }   // if no more filters return `xs` (`empty` token is optional)
+syntax moreFilters(x, xs) ::= { xs }   // If no more filters return `xs` (`empty` token is optional).
                             | 
                              ","
                              cond: Expr
