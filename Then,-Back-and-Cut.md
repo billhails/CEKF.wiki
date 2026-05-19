@@ -82,9 +82,9 @@ Note that `cut 1` discards the RHS of the enclosing `then 2` (which is not yet e
 ### without cut
 
 ```text
-     +--------+ +------+
-     v        | v      |  
-then +--- then +---  1 +
+  +--------+ +-------+
+  v        | v       |  
+then +--- then +---  1
      |         |
      |         +--- 2
      |
@@ -94,9 +94,9 @@ then +--- then +---  1 +
 ### with cut
 
 ```text
-     +--------------------+
-     v                    |  
-then +--- then +--- cut 1 +
+  +---------------------+
+  v                     |  
+then +--- then +--- cut 1
      |         |
      |         +--- 2
      |
