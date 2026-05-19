@@ -111,7 +111,7 @@ $ ./bin/fn --exec='print (cut 1 then 2) then 3; back'
 2
 ```
 
-This time
+This time the `cut` encloses the inner `then` which is unaffected and produces both values, while the outer `then` is bypassed.
 
 ```text
 then +--- cut +--- then +--- 1
@@ -126,5 +126,19 @@ After the inner `then` is exhausted having produced both `1` and `2`, control ba
 
 > Under the hood `then` and `back` are an implementation of the construct `amb` from the classic
 > [SICP (Ch 4, S 3)](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book-Z-H-28.html#%_sec_4.3), while `cut` is based on the `!` operator from [Prolog](https://en.wikipedia.org/wiki/Cut_(logic_programming)).
+
+How it works, if you're interested. Apart from the normal continuation common in many functional languages, F♮ carries a second `back` continuation. That gets passed around as a hidden argument through both calls to functions and calls to the normal continuation.
+The only constructs that interact with it are `then`, `back` and `cut`. `then` evaluates its lhs and passes its result to its
+normal continuation, along with a new `back` continuation that will evaluate its rhs and pass the result to the forward continuation
+along with the original `back` continuation. True to its namesake `back` invokes this `back` continuation.
+
+On the CEKF path of the compiler, all that needs to happen is that `cut` pops that `back` continuation register.
+
+On the CPS compiler path it's just a bit more complicated:
+
+* The CPS `back` continuation takes a boolean `skip` argument that the continuation installed by `then` inspects.
+* If `skip` is `true` then instead of its normal call-forward, it immediately invokes its `back continuation, passing it `false`.
+* `cut` forwards a new `back continuation that will invoke the previous `back` continuation passing it a `true` value.
+* `back` calls the `back` continuation passing it `false`.
 
 Next: [Namespaces](Namespaces)
