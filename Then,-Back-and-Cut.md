@@ -80,10 +80,10 @@ $
 Note that `cut 1` discards the RHS of the enclosing `then`, `then 2` instead backtracking immediately to the RHS of the enclosing `then 3`
 
 ```text
-     +--------------+
-     |              |
-     v              +  
-then +--- then +--- cut 1
+     +--------------------+
+     |                    |
+     v                    |  
+then +--- then +--- cut 1 +
      |         |
      |         +--- 2
      |
