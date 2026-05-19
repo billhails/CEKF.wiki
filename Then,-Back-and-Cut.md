@@ -79,6 +79,19 @@ $
 
 Note that `cut 1` discards the RHS of the enclosing `then`, `then 2` instead backtracking immediately to the RHS of the enclosing `then 3`
 
+without cut:
+
+```text
+     +--------+ +------+
+     v        | v      |  
+then +--- then +---  1 +
+     |         |
+     |         +--- 2
+     |
+     +--- 3
+```
+with cut:
+
 ```text
      +--------------------+
      |                    |
