@@ -67,16 +67,18 @@ recently executed `then` anywhere in the code.
 `cut` is an optimization that allows you to "commit" to a particular choice. Example:
 
 ```bash
-$  ./bin/fn --target-b --exec='print (1 then 2) then 3; back'
+$  ./bin/fn --target-b --exec='print ((1 then 2) then 3) then 4; back'
 1
 2
 3
-$  ./bin/fn --target-b --exec='print (1 then cut 2) then 3; back'
+4
+$  ./bin/fn --target-b --exec='print ((1 then cut 2) then 3) then 4; 
+back'
 1
 2
-$ 
+4
+$
 ```
-
 
 > Under the hood this is an implementation of the construct `amb` from the classic
 > [SICP (Ch 4, S 3)](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book-Z-H-28.html#%_sec_4.3)
