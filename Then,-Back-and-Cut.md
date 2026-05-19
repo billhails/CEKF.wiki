@@ -79,7 +79,7 @@ $
 
 Note that `cut 1` discards the RHS of the enclosing `then 2` (which is not yet exhausted) instead backtracking immediately to the RHS of the enclosing `then 3`
 
-without cut:
+### without cut
 
 ```text
      +--------+ +------+
@@ -90,7 +90,8 @@ then +--- then +---  1 +
      |
      +--- 3
 ```
-with cut:
+
+###with cut
 
 ```text
      +--------------------+
