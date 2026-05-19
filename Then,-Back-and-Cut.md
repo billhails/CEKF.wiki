@@ -80,11 +80,12 @@ $  ./bin/fn --exec='print ((cut 1) then 2) then 3; back'
 ### without cut
 
 ```text
-  +--------+ +------+
-  v        | v      |  
-then +--- then +--- 1
-     |         |
-     |         +--- 2
+            +-----------+
+  +--------+|+------+   |
+  v        |vv      |   |
+then +--- then +--- 1   |
+     |         |        |
+     |         +--- 2 --+
      |
      +--- 3
 ```
@@ -101,7 +102,7 @@ then +--- then +--- cut 1
      +--- 3
 ```
 
-Note `cut 1` produces `1` but discards the inner `then` (which is not yet exhausted) instead backtracking immediately to the outer `then` which produces `3`.
+Note `cut 1` produces `1` but discards the inner `then` (which is not yet exhausted) instead backtracking immediately to the outer `then` which having already produced its lhs, produces `3`.
 
 Another example:
 
