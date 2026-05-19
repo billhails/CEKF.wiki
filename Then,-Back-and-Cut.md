@@ -67,11 +67,11 @@ recently executed `then` anywhere in the code.
 `cut` is an optimization that allows you to "commit" to a particular choice. Example:
 
 ```bash
-$  ./bin/fn --target-b --exec='print (1 then 2) then 3; back'
+$  ./bin/fn --exec='print (1 then 2) then 3; back'
 1
 2
 3
-$  ./bin/fn --target-b --exec='print ((cut 1) then 2) then 3; back'
+$  ./bin/fn --exec='print ((cut 1) then 2) then 3; back'
 1
 4
 $
