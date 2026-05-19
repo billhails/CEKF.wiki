@@ -73,7 +73,7 @@ $  ./bin/fn --exec='print (1 then 2) then 3; back'
 3
 $  ./bin/fn --exec='print ((cut 1) then 2) then 3; back'
 1
-4
+3
 $
 ```
 
