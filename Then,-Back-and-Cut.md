@@ -72,12 +72,24 @@ $  ./bin/fn --target-b --exec='print ((1 then 2) then 3) then 4; back'
 2
 3
 4
-$  ./bin/fn --target-b --exec='print ((1 then cut 2) then 3) then 4; 
-back'
+$  ./bin/fn --target-b --exec='print ((1 then cut 2) then 3) then 4; back'
 1
 2
 4
 $
+```
+
+Note that `cut 2` discards the RHS of the enclosing `then`, `then 3` instead backtracking immediately to the RHS of the enclosing `then 4`
+
+```text
+
+then +--- then +--- then +--- 1
+     |         |         |
+     |         |         +--- cut 2
+     |         |
+     |         +--- 3
+     |
+     +--- 4
 ```
 
 > Under the hood this is an implementation of the construct `amb` from the classic
