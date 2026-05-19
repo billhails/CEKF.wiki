@@ -71,20 +71,18 @@ $  ./bin/fn --exec='print (1 then 2) then 3; back'
 1
 2
 3
+
 $  ./bin/fn --exec='print ((cut 1) then 2) then 3; back'
 1
 3
-$
 ```
-
-Note that `cut 1` discards the RHS of the enclosing `then 2` (which is not yet exhausted) instead backtracking immediately to the RHS of the enclosing `then 3`
 
 ### without cut
 
 ```text
-  +--------+ +-------+
-  v        | v       |  
-then +--- then +---  1
+  +--------+ +------+
+  v        | v      |  
+then +--- then +--- 1
      |         |
      |         +--- 2
      |
@@ -102,6 +100,29 @@ then +--- then +--- cut 1
      |
      +--- 3
 ```
+
+Note `cut 1` produces `1` but discards the inner `then` (which is not yet exhausted) instead backtracking immediately to the outer `then` which produces `3`.
+
+Another example:
+
+```shell
+$ ./bin/fn --exec='print (cut 1 then 2) then 3; back'
+1
+2
+```
+
+This time
+
+```text
+then +--- cut +--- then +--- 1
+     |                  |
+     |                  +--- 2
+     +--- 3                  |
+                             |
+<----------------------------+
+```
+
+After the inner `then` is exhausted having produced both `1` and `2`, control backtracks through the cut which skips over the outer `then`.
 
 > Under the hood `then` and `back` are an implementation of the construct `amb` from the classic
 > [SICP (Ch 4, S 3)](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book-Z-H-28.html#%_sec_4.3), while `cut` is based on the `!` operator from [Prolog](https://en.wikipedia.org/wiki/Cut_(logic_programming)).
