@@ -77,7 +77,7 @@ $  ./bin/fn --target-b --exec='print ((cut 1) then 2) then 3; back'
 $
 ```
 
-Note that `cut 1` discards the RHS of the enclosing `then`, `then 2` instead backtracking immediately to the RHS of the enclosing `then 3`
+Note that `cut 1` discards the RHS of the enclosing `then 2` (which is not yet exhausted) instead backtracking immediately to the RHS of the enclosing `then 3`
 
 without cut:
 
