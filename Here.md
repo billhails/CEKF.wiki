@@ -29,4 +29,4 @@ The type of `here` is `((#a -> #_) -> #a) -> #a` (see [Type Notation](Type-Notat
 
 > `here` is called `call-with-current-continuation`, or [`call/cc`](https://en.wikipedia.org/wiki/Call-with-current-continuation) in other languages.
 
-Next: [Then and Back](Then-and-Back)
+Next: [Then, Back and Cut](Then,-Back-and-Cut)
