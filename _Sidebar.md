@@ -14,7 +14,7 @@
 * [Typedef](Typedef)
 * [Print](Print)
 * [Here](Here)
-* [Then, Back and Cut](Then-and-Back)
+* [Then, Back and Cut](Then,-Back-and-Cut)
 * [Namespaces](Namespaces)
    * [List Utils](listutils)
    * [Amb Utils](ambutils)
