@@ -2,9 +2,10 @@
 It has numerous applications, particularly in complex problem-solving where the problem space must
 be searched.
 
-The language supports chronological backtracking with two keywords: `then` and `back`. `then` behaves
+The language supports chronological backtracking with three keywords: `then`, `back` and `cut`. `then` behaves
 syntactically as a right associative binary operator. It evaluates and returns its lhs, but if backtracked to,
-it evaluates and returns its rhs. The keyword `back` causes immediate backtracking. Here's an example from the
+it evaluates and returns its rhs. The keyword `back` causes immediate backtracking. `cut` is an optimization
+discussed later. For `then` and `back`, here's an example from the
 tests:
 ```
 let
@@ -60,6 +61,22 @@ previous point in the process, not just below some stack-based scope. A `back` w
 recently executed `then` anywhere in the code.
 
 `require`, `one_of` and others are pre-defined in the `ambutils.fn` namespace.
+
+## Cut
+
+`cut` is an optimization that allows you to "commit" to a particular choice. Example:
+
+```bash
+$  ./bin/fn --target-b --exec='print (1 then 2) then 3; back'
+1
+2
+3
+$  ./bin/fn --target-b --exec='print (1 then cut 2) then 3; back'
+1
+2
+$ 
+```
+
 
 > Under the hood this is an implementation of the construct `amb` from the classic
 > [SICP (Ch 4, S 3)](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book-Z-H-28.html#%_sec_4.3)
