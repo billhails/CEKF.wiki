@@ -92,7 +92,7 @@ then +--- then +--- then +--- 1
      +--- 4
 ```
 
-> Under the hood this is an implementation of the construct `amb` from the classic
-> [SICP (Ch 4, S 3)](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book-Z-H-28.html#%_sec_4.3)
+> Under the hood `then` and `back` are an implementation of the construct `amb` from the classic
+> [SICP (Ch 4, S 3)](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book-Z-H-28.html#%_sec_4.3), while `cut` is based on the `!` operator from [Prolog](https://en.wikipedia.org/wiki/Cut_(logic_programming)).
 
 Next: [Namespaces](Namespaces)
