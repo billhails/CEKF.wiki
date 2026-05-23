@@ -1,11 +1,14 @@
 You can declare new composite types. For example if we didn't have lists already:
+
 ```
 typedef lst(#t) { pair(#t, lst(#t)) | null }
 ```
+
 Creates a new type `lst(#t)` (list of t) and two constructors `pair` and `null` that construct
 values of that type.`#t` is a *type variable* and stands for any type during the definition.
 
 Given the above, you can create a `lst` of integers like this:
+
 ```
 pair(1, pair(2, pair(3, null)))
 ```
@@ -21,12 +24,14 @@ typedef list(#t) { nil | cons(#t, list(#t)) }
 Much like constants, type constructors can be used in the formal arguments to composite functions, where they
 act as templates for the actual arguments.
 This plays well with the pattern matching discussed previously:
+
 ```
 fn lst_map {
     (f, null) { null }
     (f, pair(h, t)) { pair(f(h), lst_map(f, t)) }
 }
 ```
+
 Note the type of `lst_map` is polymorphic: `(#a -> #b) -> lst(#a) -> lst(#b)`, it doesn't care about
 the actual types of `#a` and `#b` (see [Type Notation](Type-Notation) for a discussion of `->`).
 
@@ -40,6 +45,7 @@ fn map {
 ```
 
 Here's another example, using typedef to create an enumeration:
+
 ```
 typedef colours { red | green | blue }
 
@@ -49,10 +55,12 @@ fn colour_to_string {
     (blue) { "blue" }
 }
 ```
+
 Type constructors that take no arguments, like `red`, `green` and `blue` above, behave as constants of
 the given type (`colours` in this case.)
 
 Here's yet another example, creating a binary tree with an insert function
+
 ```
 let
     typedef tree(#t) { branch(tree(#t), #t, tree(#t)) | leaf }
@@ -75,7 +83,9 @@ let
 in
     print(insert(1, insert(3, insert(2, insert(4, leaf)))))
 ```
+
 is
+
 ```
 branch(
     branch(
@@ -99,33 +109,43 @@ shows a lambda interpreter for a very small language written in F♮ making use 
 
 The basic built-in types `number` and `char`, as well as predefined library types like `bool` and `list(t)` are available when you
 want to constrain the types in a typedef more tightly. For example:
+
 ```
 typedef named_list(#t) { named(list(char), list(#t)) }
 ```
+
 The pseudo-type `string` is an alias for `list(char)` so the following
 example will do exactly the same thing as the previous one:
+
 ```
 typedef named_list(#t) { named(string, list(#t)) }
 ```
 
 ## Mixed Types
+
 It was noted earlier that lists for example can only be of a single type, but the `typedef`
 construct allows us to get around that restriction in a type safe way. For example:
+
 ```
 typedef either(#t, #u) { left(#t) | right(#u) }
 ```
+
 Allows us to create lists like:
+
 ```
 mix = [ left(1), left(2), right("hello"), right("goodbye") ];
 ```
+
 After this, the type of `mix` is `list(either(number, string))`. you could for example `map`
 over this list with a function like:
+
 ```
 fn len_or_val {
     (left(v)) { v }
     (right(v)) { list.length(v) }
 }
 ```
+
 Which is of type `either(number, list(#a)) -> number`.
 
 ## The `maybe` type
@@ -135,6 +155,7 @@ Another great example is the `maybe` type. This is defined in the preamble:
 ```
 typedef maybe(#t) { nothing | some(#t) }
 ```
+
 This can be very useful when writing functions like a dictionary lookup that can
 legitimately fail to find a value. Rather than relying on some special out-of-bounds
 value, or causing an error in this situation, you return a `maybe` of the value, forcing
@@ -163,6 +184,63 @@ in
     }
 ```
 
+## Shorthand Syntax
+
+When a typedef has exactly one constructor that shares the typedef's name, the body can be
+omitted. The parser expands the shorthand into the full form automatically.
+
+### Positional shorthand
+
+| Shorthand | Equivalent full form |
+|-----------|----------------------|
+| `typedef t;` | `typedef t { t }` |
+| `typedef t(#a);` | `typedef t(#a) { t(#a) }` |
+| `typedef t(char);` | `typedef t { t(char) }` |
+| `typedef t(#a, char);` | `typedef t(#a) { t(#a, char) }` |
+| `typedef t(#a, #b);` | `typedef t(#a, #b) { t(#a, #b) }` |
+
+The rule: generic type variables (`#name`) appearing in the argument list are lifted to the
+typedef head in first-appearance order; non-generic (concrete) types remain only in the
+constructor argument list.
+
+For example, a simple wrapper around a character value can be written as:
+
+```
+typedef labelled(#a, char)
+```
+
+which is equivalent to:
+
+```
+typedef labelled(#a) { labelled(#a, char) }
+```
+
+### Tagged (named-field) shorthand
+
+A typedef with a single named-field constructor can also use shorthand syntax. Write the
+field map directly after the typedef name:
+
+```
+typedef person{name: string, meta: #a}
+```
+
+which is equivalent to:
+
+```
+typedef person(#a) { person{name: string, meta: #a} }
+```
+
+The rule: generic type variables that appear as the complete type of a field (a plain `#name`)
+are lifted to the typedef head in left-to-right first-appearance order. Concrete types and
+nested type applications such as `list(#a)` remain only in the constructor field list.
+
+| Shorthand | Equivalent full form |
+|-----------|----------------------|
+| `typedef t{x: number};` | `typedef t { t{x: number} }` |
+| `typedef t{x: #a};` | `typedef t(#a) { t{x: #a} }` |
+| `typedef t{x: string, y: #a};` | `typedef t(#a) { t{x: string, y: #a} }` |
+| `typedef t{x: #a, y: #b};` | `typedef t(#a, #b) { t{x: #a, y: #b} }` |
+
 ## Named Fields
 
 While the type declarations described above are suitable for most purposes, it is sometimes useful
@@ -187,6 +265,7 @@ The downside of this type of constructor is that they cannot be curried as norma
 ```
 x = nl{ name: "mine", list: [1, 2, 3] }; // all fields must be supplied.
 ```
+
 ## Aliases
 
 There exists a very primitive aliasing system for types, basically
